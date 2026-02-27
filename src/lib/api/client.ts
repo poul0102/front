@@ -8,5 +8,5 @@ if (!baseURL) {
 export const apiClient = axios.create({
     baseURL,
     withCredentials: true,
-    timeout: 5000,
+    timeout: 5000,  // 5초
 })
