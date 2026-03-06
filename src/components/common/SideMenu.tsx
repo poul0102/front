@@ -50,12 +50,12 @@ export default function SideMenu({ open, setOpen }: Props) {
                 </div>
                 
                 <div className="flex flex-col p-4 gap-4">
-                    <button className="flex items-center gap-3 p-2 rounded-lg">
+                    <button type="button" className="flex items-center gap-3 p-2 rounded-lg">
                         <KeyRound size={18} />
                         비밀번호 변경
                     </button>
 
-                    <button className="flex items-center gap-3 p-2 rounded-lg text-red-500">
+                    <button type="button" className="flex items-center gap-3 p-2 rounded-lg text-red-500">
                         <LogOut size={18} />
                         로그아웃
                     </button>

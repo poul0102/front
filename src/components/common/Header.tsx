@@ -16,9 +16,11 @@ export default function Header() {
                         MPS
                     </h1>
 
-                    <button 
+                    <button
+                        type="button"
                         onClick={() => setOpen(true)}
                         className="p-2 rounded-lg"
+                        aria-label="내 정보 메뉴 열기"
                     >
                         <User size={22} />
                     </button>
