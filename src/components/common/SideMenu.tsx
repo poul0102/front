@@ -9,7 +9,7 @@ interface Props {
 
 export default function SideMenu({ open, setOpen }: Props) {
 
-    // 임시 사용자 정보
+    // TODO: 실제 사용자 정보를 가져오는 로직으로 대체 필요
     const user = {
         name: "홍길동",
         id: "test01"
