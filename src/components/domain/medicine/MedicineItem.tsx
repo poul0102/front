@@ -1,6 +1,10 @@
 import { Medicine } from "@/types/medicine";
 
-export default function MedicineItem({ medicine }: {medicine: Medicine}) {
+type Props = {
+    medicine: Medicine;
+}
+
+export default function MedicineItem({ medicine }: Props) {
     return (
         <div className="p-4 bg-white border border-gray-200 rounded-xl">
             <p className="font-medium text-gray-900">{medicine.name}</p>
