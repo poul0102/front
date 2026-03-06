@@ -18,7 +18,7 @@ export default function AutoCompleteList({ keyword, onSelect }: Props) {
     if (!keyword) return null;
 
     const filtered = medicines.filter((m) =>
-        m.name.includes(keyword)
+        m.name.toLowerCase().includes(keyword.toLowerCase())
     );
 
     if (filtered.length === 0) {

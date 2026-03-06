@@ -16,7 +16,7 @@ const medicines = [
 export default function MedicineList({ keyword }: Props) {
 
     const filtered = keyword
-    ? medicines.filter((m) => m.name.includes(keyword))
+    ? medicines.filter((m) => m.name.toLowerCase().includes(keyword.toLowerCase()))
     : medicines;
 
     return (
