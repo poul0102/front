@@ -17,8 +17,9 @@ const medicines = [
 export default function AutoCompleteList({ keyword, onSelect }: Props) {
     if (!keyword) return null;
 
+    const lowercasedKeyword = keyword.toLowerCase();
     const filtered = medicines.filter((m) =>
-        m.name.toLowerCase().includes(keyword.toLowerCase())
+        m.name.toLowerCase().includes(lowercasedKeyword)
     );
 
     if (filtered.length === 0) {

@@ -15,9 +15,15 @@ const medicines = [
 
 export default function MedicineList({ keyword }: Props) {
 
-    const filtered = keyword
-    ? medicines.filter((m) => m.name.toLowerCase().includes(keyword.toLowerCase()))
-    : medicines;
+    const getFilteredMedicines = () => {
+        if (!keyword) {
+            return medicines;
+        }
+        const lowercasedKeyword = keyword.toLowerCase();
+        return medicines.filter((m) => m.name.toLowerCase().includes(lowercasedKeyword));
+    };
+
+    const filtered = getFilteredMedicines();
 
     return (
         <div className="mt-4 flex flex-col gap-3">
