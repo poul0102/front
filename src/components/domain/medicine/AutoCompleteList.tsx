@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import AutoCompleteItem from "./AutoCompleteItem";
 
 type Props = {
@@ -17,10 +18,12 @@ const medicines = [
 export default function AutoCompleteList({ keyword, onSelect }: Props) {
     if (!keyword) return null;
 
-    const lowercasedKeyword = keyword.toLowerCase();
-    const filtered = medicines.filter((m) =>
-        m.name.toLowerCase().includes(lowercasedKeyword)
-    );
+    const filtered = useMemo(() => {
+        const lowercasedKeyword = keyword.toLowerCase();
+        return medicines.filter((m) =>
+            m.name.toLowerCase().includes(lowercasedKeyword)
+        );
+    }, [keyword]);
 
     return (
         <div className="absolute top-16 w-full bg-white border border-gray-200 rounded-2xl py-2 shadow-md z-10">

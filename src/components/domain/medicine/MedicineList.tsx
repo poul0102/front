@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import MedicineItem from "./MedicineItem";
 
 type Props = {
@@ -15,15 +16,13 @@ const medicines = [
 
 export default function MedicineList({ keyword }: Props) {
 
-    const getFilteredMedicines = () => {
+    const filtered = useMemo(() => {
         if (!keyword) {
             return medicines;
         }
         const lowercasedKeyword = keyword.toLowerCase();
         return medicines.filter((m) => m.name.toLowerCase().includes(lowercasedKeyword));
-    };
-
-    const filtered = getFilteredMedicines();
+    }, [keyword]);
 
     return (
         <div className="mt-4 flex flex-col gap-3">
