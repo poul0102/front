@@ -4,16 +4,16 @@ import { Home, MapPin, Pill, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const navItems = [
+    { href: "/", icon: <Home size={22} />, label: "홈" },
+    { href: "/medicine", icon: <Search size={22} />, label: "약품 검색" },
+    { href: "/pharmacy", icon: <MapPin size={22} />, label: "약국 찾기" },
+    { href: "/drawer", icon: <Pill size={22} />, label: "약품 서랍" },
+]
+
 export default function Navbar() {
     const pathname = usePathname();
     const isActive = (path: string) => pathname === path;
-
-    const navItems = [
-        { href: "/", icon: <Home size={22} />, label: "홈" },
-        { href: "/medicine", icon: <Search size={22} />, label: "약품 검색" },
-        { href: "/pharmacy", icon: <MapPin size={22} />, label: "약국 찾기" },
-        { href: "/drawer", icon: <Pill size={22} />, label: "약품 서랍" },
-    ]
 
     const baseStyle = "flex flex-col items-center text-xs";
     const activeStyle = "text-blue-600";
