@@ -10,7 +10,7 @@ export default function Header() {
     return (
         <>
             <header className="flex justify-center pt-4">
-                <div className="w-[92%] max-w-md h-14 flex items-center justify-between px-4 rounded-2xl bg-white border border-gray-200">
+                <div className="w-(--width-app) max-w-md h-14 flex items-center justify-between px-4 rounded-2xl bg-white border border-gray-200">
 
                     <h1 className="text-lg font-semibold text-blue-600">
                         MPS

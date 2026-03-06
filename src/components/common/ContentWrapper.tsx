@@ -5,7 +5,7 @@ export default function ContentWrapper({
 }) {
     return (
         <main className="flex justify-center px-2">
-            <div className="w-[92%] max-w-md py-4">
+            <div className="w-(--width-app) max-w-md py-4">
                 {children}
             </div>
         </main>

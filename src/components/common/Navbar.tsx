@@ -25,7 +25,7 @@ export default function Navbar() {
 
     return (
         <nav className="fixed bottom-5 left-0 right-0 flex justify-center z-50">
-            <div className="flex w-[92%] max-w-md h-16 items-center justify-around rounded-2xl bg-white backdrop-blur-md shadow-lg border border-gray-100">
+            <div className="flex w-(--width-app) max-w-md h-16 items-center justify-around rounded-2xl bg-white backdrop-blur-md shadow-lg border border-gray-100">
                 {navItems.map(({ href, icon, label }) => (
                     <Link key={href} href={href} className={`${baseStyle} ${isActive(href) ? activeStyle : inactiveStyle}`}>
                         <div className={`${iconBase} ${isActive(href) ? iconActive : iconInactive}`}>
