@@ -32,7 +32,7 @@ export default function SideMenu({ open, setOpen }: Props) {
                 <div className="flex justify-between items-center p-4 border-b">
                     <h2 className="font-semibold text-lg">내 정보</h2>
 
-                    <button onClick={() => setOpen(false)}>
+                    <button onClick={() => setOpen(false)} aria-label="메뉴 닫기">
                         <X size={20} />
                     </button>
                 </div>
