@@ -10,8 +10,8 @@ export default function MedicinePage() {
   const [keyword, setKeyword] = useState("");
   const [searchKeyword, setSearchKeyword] = useState("");
 
-  const handleSelect = (value: string) => {
-    setSearchKeyword(value);
+  const handleAction = (searchTerm: string) => {
+    setSearchKeyword(searchTerm);
     setKeyword("");
   };
 
@@ -22,16 +22,13 @@ export default function MedicinePage() {
         <SearchBar
           keyword={keyword}
           setKeyword={setKeyword}
-          onSearch={() => {
-            setSearchKeyword(keyword);
-            setKeyword("");
-          }}
+          onSearch={() => handleAction(keyword)}
         />
 
         {keyword && (
           <AutoCompleteList
             keyword={keyword}
-            onSelect={handleSelect}
+            onSelect={handleAction}
           />
         )}
       </div>
