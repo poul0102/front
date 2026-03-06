@@ -6,8 +6,14 @@ import { usePathname } from "next/navigation";
 
 export default function Navbar() {
     const pathname = usePathname();
-
     const isActive = (path: string) => pathname === path;
+
+    const navItems = [
+        { href: "/", icon: <Home size={22} />, label: "홈" },
+        { href: "/medicine", icon: <Search size={22} />, label: "약품 검색" },
+        { href: "/pharmacy", icon: <MapPin size={22} />, label: "약국 찾기" },
+        { href: "/drawer", icon: <Pill size={22} />, label: "약품 서랍" },
+    ]
 
     const baseStyle = "flex flex-col items-center text-xs";
     const activeStyle = "text-blue-600";
@@ -20,35 +26,14 @@ export default function Navbar() {
     return (
         <nav className="fixed bottom-5 left-0 right-0 flex justify-center z-50">
             <div className="flex w-[92%] max-w-md h-16 items-center justify-around rounded-2xl bg-white backdrop-blur-md shadow-lg border border-gray-100">
-
-                <Link href="/" className={`${baseStyle} ${isActive("/") ? activeStyle : inactiveStyle}`}>
-                    <div className={`${iconBase} ${isActive("/") ? iconActive : iconInactive}`}>
-                        <Home size={22} />
-                    </div>
-                    홈
-                </Link>
-
-                <Link href="/medicine" className={`${baseStyle} ${isActive("/medicine") ? activeStyle : inactiveStyle}`}>
-                    <div className={`${iconBase} ${isActive("/medicine") ? iconActive : iconInactive}`}>
-                        <Search size={22} />
-                    </div>
-                    약품 검색
-                </Link>
-                
-                <Link href="/pharmacy" className={`${baseStyle} ${isActive("/pharmacy") ? activeStyle : inactiveStyle}`}>
-                    <div className={`${iconBase} ${isActive("/pharmacy") ? iconActive : iconInactive}`}>
-                        <MapPin size={22} />
-                    </div>
-                    약국 찾기
-                </Link>
-                
-                <Link href="/drawer" className={`${baseStyle} ${isActive("/drawer") ? activeStyle : inactiveStyle}`}>
-                    <div className={`${iconBase} ${isActive("/drawer") ? iconActive : iconInactive}`}>
-                        <Pill size={22} />
-                    </div>
-                    약품 서랍
-                </Link>
-
+                {navItems.map(({ href, icon, label }) => (
+                    <Link key={href} href={href} className={`${baseStyle} ${isActive(href) ? activeStyle : inactiveStyle}`}>
+                        <div className={`${iconBase} ${isActive(href) ? iconActive : iconInactive}`}>
+                            {icon}
+                        </div>
+                        {label}
+                    </Link>
+                ))}
             </div>
         </nav>
     )
