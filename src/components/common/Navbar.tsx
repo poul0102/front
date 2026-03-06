@@ -1,5 +1,6 @@
 "use client"
 
+import clsx from "clsx";
 import { Home, MapPin, Pill, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,8 +28,8 @@ export default function Navbar() {
         <nav className="fixed bottom-5 left-0 right-0 flex justify-center z-50">
             <div className="flex w-(--width-app) max-w-md h-16 items-center justify-around rounded-2xl bg-white backdrop-blur-md shadow-lg border border-gray-100">
                 {navItems.map(({ href, icon, label }) => (
-                    <Link key={href} href={href} className={`${baseStyle} ${isActive(href) ? activeStyle : inactiveStyle}`}>
-                        <div className={`${iconBase} ${isActive(href) ? iconActive : iconInactive}`}>
+                    <Link key={href} href={href} className={clsx(baseStyle, isActive(href) ? activeStyle : inactiveStyle)}>
+                        <div className={clsx(iconBase, isActive(href) ? iconActive : iconInactive)}>
                             {icon}
                         </div>
                         {label}
