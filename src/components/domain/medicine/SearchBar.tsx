@@ -16,11 +16,13 @@ export default function SearchBar({ keyword, setKeyword, onSearch }: Props) {
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
                 onKeyDown={(e) => {
+                    if (e.nativeEvent.isComposing) return;
                     if (e.key === "Enter") {
                         onSearch();
                     }
                 }}
                 placeholder="약품명을 입력하세요."
+                aria-label="약품명 검색"
                 className="flex-1 outline-none text-sm"
             />
         </div>
