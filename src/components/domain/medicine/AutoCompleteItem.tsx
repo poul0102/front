@@ -1,10 +1,7 @@
-type Medicine = {
-    id: number;
-    name: string;
-};
+import { AutoCompleteMedicine } from "@/types/medicine";
 
 type Props = {
-    medicine: Medicine;
+    medicine: AutoCompleteMedicine;
     onSelect: (value: string) => void;
 }
 

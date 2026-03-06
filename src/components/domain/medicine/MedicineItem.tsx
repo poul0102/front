@@ -1,8 +1,4 @@
-type Medicine = {
-    id: number
-    name: string
-    company: string
-}
+import { Medicine } from "@/types/medicine";
 
 export default function MedicineItem({ medicine }: {medicine: Medicine}) {
     return (
