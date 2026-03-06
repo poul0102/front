@@ -38,14 +38,15 @@ export default function SideMenu({ open, setOpen }: Props) {
                 </div>
 
                 <div className="p-4">
-                    <div className="border rounded-xl p-4 bg-gray-50">
-                        <p className="text-sm text-gray-500">이름</p>
-                        <p className="font-medium">{user.name}</p>
-
-                        <div className="h-3" />
-
-                        <p className="text-sm text-gray-500">아이디</p>
-                        <p className="font-medium">{user.id}</p>
+                    <div className="border rounded-xl p-4 bg-gray-50 flex flex-col gap-3">
+                        <div>
+                            <p className="text-sm text-gray-500">이름</p>
+                            <p className="font-medium">{user.name}</p>
+                        </div>
+                        <div>
+                            <p className="text-sm text-gray-500">아이디</p>
+                            <p className="font-medium">{user.id}</p>
+                        </div>
                     </div>
                 </div>
                 
