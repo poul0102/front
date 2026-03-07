@@ -10,7 +10,7 @@ type MedicinePage = {
 
 export async function fetchMedicines(page: number, keyword?: string): Promise<MedicinePage> {
     const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/medicines?page=${page}&size=20&keyword=${keyword ?? ""}`
+        `${process.env.NEXT_PUBLIC_API_URL}/api/medicines?page=${page}&size=20&keyword=${encodeURIComponent(keyword ?? "")}`
     );
 
     if (!res.ok) {
