@@ -1,5 +1,6 @@
 export type Medicine = {
     id: number
+    seq: string
     name: string
     company: string
 }
