@@ -15,4 +15,3 @@ export default function MedicineItem({ medicine, onClick }: Props) {
         </div>
     );
 }
-

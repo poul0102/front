@@ -32,8 +32,10 @@ export default function MedicinePage() {
           />
         )}
       </div>
-      
-      <MedicineList keyword={searchKeyword} />
+
+      <div className="pt-15">
+        <MedicineList keyword={searchKeyword} />
+      </div>
 
     </ContentWrapper>
   );
