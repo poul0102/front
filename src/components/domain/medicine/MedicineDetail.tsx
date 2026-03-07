@@ -55,13 +55,13 @@ export default function MedicineDetail({ medicineId, onClose }: Props) {
                     <p className="text-sm text-gray-500 mb-4">{data.company}</p>
 
                     <div className="space-y-2 text-sm">
-                        <p><strong>효능:</strong> {info.efcyQesitm}</p>
-                        <p><strong>사용법:</strong> {info.useMethodQesitm}</p>
-                        <p><strong>주의사항/경고:</strong> {info.atpnWarnQesitm}</p>
-                        <p><strong>주의사항:</strong> {info.atpnQesitm}</p>
-                        <p><strong>상호작용:</strong> {info.intrcQesitm}</p>
-                        <p><strong>부작용:</strong> {info.seQesitm}</p>
-                        <p><strong>보관법:</strong> {info.depositMethodQesitm}</p>
+                        {info.efcyQesitm && <p><strong>효능:</strong> {info.efcyQesitm}</p>}
+                        {info.useMethodQesitm && <p><strong>사용법:</strong> {info.useMethodQesitm}</p>}
+                        {info.atpnWarnQesitm && <p><strong>주의사항/경고:</strong> {info.atpnWarnQesitm}</p>}
+                        {info.atpnQesitm && <p><strong>주의사항:</strong> {info.atpnQesitm}</p>}
+                        {info.intrcQesitm && <p><strong>상호작용:</strong> {info.intrcQesitm}</p>}
+                        {info.seQesitm && <p><strong>부작용:</strong> {info.seQesitm}</p>}
+                        {info.depositMethodQesitm && <p><strong>보관법:</strong> {info.depositMethodQesitm}</p>}
                     </div>
                 </>
             </div>
