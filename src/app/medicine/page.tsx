@@ -18,7 +18,7 @@ export default function MedicinePage() {
   return (
     <ContentWrapper>
 
-      <div className="relative">
+      <div className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[92%] max-w-md">
         <SearchBar
           keyword={keyword}
           setKeyword={setKeyword}
