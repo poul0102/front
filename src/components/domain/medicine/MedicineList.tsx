@@ -1,7 +1,7 @@
 import MedicineItem from "./MedicineItem";
 import { useMedicineList } from "@/hooks/useMedicineList";
 import LoadMoreTrigger from "./LoadMoreTrigger";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import MedicineDetail from "./MedicineDetail";
 
 type Props = {
@@ -10,6 +10,14 @@ type Props = {
 
 export default function MedicineList({ keyword }: Props) {
     const [selectedId, setSelectedId] = useState<number | null>(null);
+
+    const handleItemClick = useCallback((id : number) => {
+        setSelectedId(id);
+    }, []);
+
+    const handleDetailClose = useCallback(() => {
+        setSelectedId(null);
+    }, []);
 
     const {
         data,
@@ -27,7 +35,7 @@ export default function MedicineList({ keyword }: Props) {
                 <MedicineItem
                     key={medicine.id}
                     medicine={medicine}
-                    onClick={(id) => setSelectedId(id)}
+                    onClick={handleItemClick}
                 />
             ))}
 
@@ -45,7 +53,7 @@ export default function MedicineList({ keyword }: Props) {
             {selectedId !== null && (
                 <MedicineDetail
                     medicineId={selectedId}
-                    onClose={() => setSelectedId(null)}
+                    onClose={handleDetailClose}
                 />
             )}
         </div>
