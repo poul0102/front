@@ -32,6 +32,13 @@ export function toMedicineDetail(dto: MedicineDetailDto): MedicineDetail {
         seq: dto.itemSeq,
         name: dto.itemName,
         company: dto.entpName,
-        information: JSON.parse(dto.information),
+        information: (() => {
+            try {
+                return JSON.parse(dto.information);
+            } catch (e) {
+                console.error(`ID ${dto.id} 약품의 상세 정보 JSON을 파싱하는 데 실패했습니다.`, e);
+                return {efcyQesitm: null, useMethodQesitm: null, atpnWarnQesitm: null, atpnQesitm: null, intrcQesitm: null, seQesitm: null, depositMethodQesitm: null}
+            }
+        })(),
     }
 }
