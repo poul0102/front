@@ -21,9 +21,9 @@ export default function AutoCompleteList({ keyword, onSelect }: Props) {
             )}
 
             {data && data.length > 0 ? (
-                data.map((medicine, index) => (
+                data.map((medicine) => (
                     <AutoCompleteItem
-                        key={`${medicine.name}-${index}`}
+                        key={medicine.name}
                         medicine={medicine}
                         onSelect={onSelect}
                     />
