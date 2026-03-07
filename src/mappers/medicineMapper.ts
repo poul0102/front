@@ -1,5 +1,6 @@
 import { MedicineDto } from "@/dto/medicine.dto";
-import { Medicine } from "@/types/medicine";
+import { MedicineAutoCompleteDto } from "@/dto/medicineAutoComplete.dto";
+import { AutoCompleteMedicine, Medicine } from "@/types/medicine";
 
 export function toMedicine(dto: MedicineDto): Medicine {
     return {
@@ -12,4 +13,14 @@ export function toMedicine(dto: MedicineDto): Medicine {
 
 export function toMedicineList(dtoList: MedicineDto[]): Medicine[] {
     return dtoList.map(toMedicine);
+}
+
+export function toAutoCompleteMedicine(dto: MedicineAutoCompleteDto): AutoCompleteMedicine {
+    return {
+        name: dto.itemName.trim(),
+    };
+}
+
+export function toAutoCompleteMedicineList(dtoList: MedicineAutoCompleteDto[]): AutoCompleteMedicine[] {
+    return dtoList.map(toAutoCompleteMedicine);
 }

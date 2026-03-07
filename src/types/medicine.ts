@@ -5,4 +5,4 @@ export type Medicine = {
     company: string
 }
 
-export type AutoCompleteMedicine = Pick<Medicine, "id" | "name">
+export type AutoCompleteMedicine = Pick<Medicine, "name">
