@@ -26,19 +26,21 @@ export function toAutoCompleteMedicineList(dtoList: MedicineAutoCompleteDto[]): 
     return dtoList.map(toAutoCompleteMedicine);
 }
 
+function parseInformation(infoString: string, medicineId: number) {
+    try {
+        return JSON.parse(infoString);
+    } catch (e) {
+        console.error(`ID ${medicineId} 약품의 상세 정보 JSON을 파싱하는 데 실패했습니다.`, e);
+        return { efcyQesitm: null, useMethodQesitm: null, atpnWarnQesitm: null, atpnQesitm: null, intrcQesitm: null, seQesitm: null, depositMethodQesitm: null }
+    }
+}
+
 export function toMedicineDetail(dto: MedicineDetailDto): MedicineDetail {
     return {
         id: dto.id,
         seq: dto.itemSeq,
         name: dto.itemName,
         company: dto.entpName,
-        information: (() => {
-            try {
-                return JSON.parse(dto.information);
-            } catch (e) {
-                console.error(`ID ${dto.id} 약품의 상세 정보 JSON을 파싱하는 데 실패했습니다.`, e);
-                return {efcyQesitm: null, useMethodQesitm: null, atpnWarnQesitm: null, atpnQesitm: null, intrcQesitm: null, seQesitm: null, depositMethodQesitm: null}
-            }
-        })(),
+        information: parseInformation(dto.information, dto.id),
     }
 }
