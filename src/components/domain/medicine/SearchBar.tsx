@@ -21,7 +21,7 @@ export default function SearchBar({ keyword, setKeyword, onSearch }: Props) {
                         onSearch();
                     }
                 }}
-                placeholder="약품명을 입력하세요."
+                placeholder="약품명을 입력하세요. (두 글자 이상)"
                 aria-label="약품명 검색"
                 className="flex-1 outline-none text-sm"
             />
