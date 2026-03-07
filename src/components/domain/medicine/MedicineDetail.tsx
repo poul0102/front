@@ -17,19 +17,16 @@ export default function MedicineDetail({ medicineId, onClose }: Props) {
                 onClose();
             }
         }
-
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, [onClose]);
-
-    useEffect(() => {
         const handleEsc = (e: KeyboardEvent) => {
             if (e.key === "Escape") onClose();
         };
+
+        document.addEventListener("mousedown", handleClickOutside);
         document.addEventListener("keydown", handleEsc);
-        return () => document.removeEventListener("keydown", handleEsc);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+            document.removeEventListener("keydown", handleEsc);
+        };
     }, [onClose]);
 
     if (isLoading) return <div>로딩 중...</div>;
