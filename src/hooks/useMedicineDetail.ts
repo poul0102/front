@@ -7,8 +7,7 @@ export const useMedicineDetail = (id?: number) => {
     return useQuery<MedicineDetail>({
         queryKey: ["medicine-detail", id],
         queryFn: async () => {
-            if (!id) throw new Error("id가 없습니다.");
-            const dto = await fetchMedicineDetail(id);
+            const dto = await fetchMedicineDetail(id!);
             return toMedicineDetail(dto);
         },
         enabled: !!id,
