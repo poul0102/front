@@ -33,7 +33,7 @@ export default function MedicinePage() {
         )}
       </div>
 
-      <div className="pt-15">
+      <div className="pt-14">
         <MedicineList keyword={searchKeyword} />
       </div>
 
