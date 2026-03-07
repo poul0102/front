@@ -1,12 +1,15 @@
 import MedicineItem from "./MedicineItem";
 import { useMedicineList } from "@/hooks/useMedicineList";
 import LoadMoreTrigger from "./LoadMoreTrigger";
+import { useState } from "react";
+import MedicineDetail from "./MedicineDetail";
 
 type Props = {
     keyword?: string;
 };
 
 export default function MedicineList({ keyword }: Props) {
+    const [selectedId, setSelectedId] = useState<number | null>(null);
 
     const {
         data,
@@ -24,6 +27,7 @@ export default function MedicineList({ keyword }: Props) {
                 <MedicineItem
                     key={medicine.id}
                     medicine={medicine}
+                    onClick={(id) => setSelectedId(id)}
                 />
             ))}
 
@@ -36,6 +40,13 @@ export default function MedicineList({ keyword }: Props) {
                 <p className="text-center py-4 text-gray-400">
                     불러오는 중...
                 </p>
+            )}
+
+            {selectedId !== null && (
+                <MedicineDetail
+                    medicineId={selectedId}
+                    onClose={() => setSelectedId(null)}
+                />
             )}
         </div>
     );
