@@ -26,7 +26,9 @@ export default function SignUpPage() {
     >
       <h1 className="text-2xl font-bold text-center">회원가입</h1>
 
+      <label htmlFor="signup-username" className="sr-only">아이디</label>
       <AuthInput
+        id="signup-username"
         name="username"
         placeholder="아이디"
         aria-label="아이디"
@@ -34,19 +36,21 @@ export default function SignUpPage() {
         onChange={handleChange}
       />
 
+      <label htmlFor="signup-password" className="sr-only">비밀번호</label>
       <AuthInput
+        id="signup-password"
         name="password"
         type="password"
         placeholder="비밀번호"
-        aria-label="비밀번호"
         value={form.password}
         onChange={handleChange}
       />
 
+      <label htmlFor="signup-name" className="sr-only">이름</label>
       <AuthInput
+        id="signup-name"
         name="name"
         placeholder="이름"
-        aria-label="이름"
         value={form.name}
         onChange={handleChange}
       />

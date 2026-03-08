@@ -25,19 +25,21 @@ export default function LoginPage() {
     >
       <h1 className="text-2xl font-bold text-center">로그인</h1>
 
+      <label htmlFor="login-username" className="sr-only">아이디</label>
       <AuthInput
+        id="login-username"
         name="username"
         placeholder="아이디"
-        aria-label="아이디"
         value={form.username}
         onChange={handleChange}
       />
 
+      <label htmlFor="login-password" className="sr-only">비밀번호</label>
       <AuthInput
+        id="login-password"
         name="password"
         type="password"
         placeholder="비밀번호"
-        aria-label="비밀번호"
         value={form.password}
         onChange={handleChange}
       />
