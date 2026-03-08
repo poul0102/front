@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function useForm<T extends Record<string, any>>(initialValue: T) {
+export default function useForm<T extends Record<string, string>>(initialValue: T) {
     const [form, setForm] = useState<T>(initialValue);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
