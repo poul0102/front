@@ -1,9 +1,9 @@
 "use client";
 
+import AuthForm from "@/components/domain/auth/AuthForm";
 import AuthInput from "@/components/domain/auth/AuthInput";
 import { SignUpRequest } from "@/dto/auth.dto";
 import useForm from "@/hooks/useForm";
-import Link from "next/link";
 
 export default function SignUpPage() {
   const { form, handleChange } = useForm<SignUpRequest>({
@@ -20,12 +20,14 @@ export default function SignUpPage() {
   };
 
   return (
-    <form
+    <AuthForm
+      title="회원가입"
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 w-80 p-6 border rounded-lg bg-white shadow"
+      submitText="회원가입"
+      footerText="이미 계정이 있으신가요?"
+      footerLinkText="로그인"
+      footerLinkHref="/login"
     >
-      <h1 className="text-2xl font-bold text-center">회원가입</h1>
-
       <label htmlFor="signup-username" className="sr-only">아이디</label>
       <AuthInput
         id="signup-username"
@@ -54,23 +56,6 @@ export default function SignUpPage() {
         value={form.name}
         onChange={handleChange}
       />
-
-      <button
-        type="submit"
-        className="bg-blue-500 text-white p-2 rounded hover:bg-blue-600 transition"
-      >
-        회원가입
-      </button>
-
-      <div className="text-center text-sm">
-        이미 계정이 있으신가요?{" "}
-        <Link
-          href="/login"
-          className="text-blue-500 hover:underline"
-        >
-          로그인
-        </Link>
-      </div>
-    </form>
+    </AuthForm>
   )
 }
