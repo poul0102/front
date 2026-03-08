@@ -36,6 +36,7 @@ export default function LoginPage() {
       <input
         name="username"
         placeholder="아이디"
+        aria-label="아이디"
         value={form.username}
         onChange={handleChange}
         className="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
@@ -45,6 +46,7 @@ export default function LoginPage() {
         name="password"
         type="password"
         placeholder="비밀번호"
+        aria-label="비밀번호"
         value={form.password}
         onChange={handleChange}
         className="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
