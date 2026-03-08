@@ -1,23 +1,15 @@
 "use client";
 
+import AuthInput from "@/components/domain/auth/AuthInput";
 import { LoginRequest } from "@/dto/auth.dto";
+import useForm from "@/hooks/useForm";
 import Link from "next/link";
-import { useState } from "react";
 
 export default function LoginPage() {
-  const [form, setForm] = useState<LoginRequest>({
+  const { form, handleChange } = useForm<LoginRequest>({
     username: "",
     password: "",
   });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,23 +25,21 @@ export default function LoginPage() {
     >
       <h1 className="text-2xl font-bold text-center">로그인</h1>
 
-      <input
+      <AuthInput
         name="username"
         placeholder="아이디"
         aria-label="아이디"
         value={form.username}
         onChange={handleChange}
-        className="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
       />
 
-      <input
+      <AuthInput
         name="password"
         type="password"
         placeholder="비밀번호"
         aria-label="비밀번호"
         value={form.password}
         onChange={handleChange}
-        className="border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
       />
 
       <button
