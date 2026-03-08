@@ -1,6 +1,6 @@
 import { InputHTMLAttributes } from "react";
 
-interface AuthInputProps extends InputHTMLAttributes<HTMLInputElement> { }
+type AuthInputProps = InputHTMLAttributes<HTMLInputElement>;
 
 export default function AuthInput({ className = "", ...props }: AuthInputProps) {
     return (
