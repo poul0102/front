@@ -33,7 +33,6 @@ export default function SignUpPage() {
         id="signup-username"
         name="username"
         placeholder="아이디"
-        aria-label="아이디"
         value={form.username}
         onChange={handleChange}
       />
