@@ -2,13 +2,20 @@ const ACCESS_TOKEN = "accessToken";
 const REFRESH_TOKEN = "refreshToken";
 
 function getCookie(name: string) {
-    const cookies = document.cookie.split("; ");
-
+    if (typeof document === 'undefined') {
+        return null;
+    }
+    const cookies = document.cookie.split(";");
     for (const cookie of cookies) {
-        const [key, value] = cookie.split("=");
+        const trimmedCookie = cookie.trim();
+        const separatorIndex = trimmedCookie.indexOf("=");
+        if (separatorIndex === -1) {
+            continue;
+        }
 
+        const key = trimmedCookie.substring(0, separatorIndex);
         if (key === name) {
-            return value;
+            return decodeURIComponent(trimmedCookie.substring(separatorIndex + 1));
         }
     }
 
