@@ -23,6 +23,7 @@ export default function LoginPage() {
       await login(form.username, form.password);
 
       router.push("/");
+      router.refresh();
     } catch (error) {
       console.error("로그인 실패", error);
       alert("아이디 또는 비밀번호가 올바르지 않습니다.");

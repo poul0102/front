@@ -18,7 +18,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         const token = getAccessToken();
-        setIsAuthenticated(!!token);
+        const refreshToken = getRefreshToken();
+
+        if (token) {
+            setIsAuthenticated(true);
+        } else if (refreshToken) { }
     }, []);
 
     const login = async (username: string, password: string) => {
