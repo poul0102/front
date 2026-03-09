@@ -53,7 +53,7 @@ apiClient.interceptors.response.use(
                 return apiClient(originalRequest);
             } catch (err) {
                 clearTokens();
-                window.location.href = "/login";
+                return Promise.reject(new Error("Session expired"));
             }
         }
 

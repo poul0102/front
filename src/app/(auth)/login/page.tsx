@@ -28,6 +28,10 @@ export default function LoginPage() {
     } catch (error) {
       const message = getErrorMessage(error);
       toast.error(message);
+
+      if (error instanceof Error && error.message === "Session expired") {
+        router.push("/login");
+      }
     }
   };
 
