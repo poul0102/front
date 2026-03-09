@@ -81,7 +81,7 @@ apiClient.interceptors.response.use(
             } catch (err) {
                 processQueue(err, null);
                 clearTokens();
-                return Promise.reject(new Error("Session expired"));
+                return Promise.reject(err);
             } finally {
                 isRefreshing = false;
             }
