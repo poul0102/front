@@ -1,5 +1,5 @@
 import { API_TIMEOUT_MS } from "@/constants/api";
-import axios from "axios";
+import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
 import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "../auth/token";
 import { refreshToken } from "./auth/refreshApi";
 
@@ -15,10 +15,32 @@ export const apiClient = axios.create({
     timeout: API_TIMEOUT_MS
 });
 
+let isRefreshing = false;
+let failedQueue: {
+    resolve: (value?: unknown) => void;
+    reject: (error: any) => void;
+    originalRequest: AxiosRequestConfig;
+}[] = [];
+
+const processQueue = (error: any, token: string | null = null) => {
+    failedQueue.forEach(({ resolve, reject, originalRequest }) => {
+        if (error) {
+            reject(error);
+        } else if (token) {
+            originalRequest.headers = originalRequest.headers || {};
+            originalRequest.headers.Authorization = `Bearer ${token}`;
+            resolve(apiClient(originalRequest));
+        }
+    });
+
+    failedQueue = [];
+};
+
 apiClient.interceptors.request.use((config) => {
     const token = getAccessToken();
 
     if (token) {
+        config.headers = config.headers || {};
         config.headers.Authorization = `Bearer ${token}`;
     }
 
@@ -26,12 +48,20 @@ apiClient.interceptors.request.use((config) => {
 });
 
 apiClient.interceptors.response.use(
-    (response) => response,
+    (response: AxiosResponse) => response,
     async (error) => {
         const originalRequest = error.config;
 
         if (error.response?.status === 401 && !originalRequest._retry) {
             originalRequest._retry = true;
+
+            if (isRefreshing) {
+                return new Promise((resolve, reject) => {
+                    failedQueue.push({ resolve, reject, originalRequest });
+                });
+            }
+
+            isRefreshing = true;
 
             try {
                 const refreshTokenValue = getRefreshToken();
@@ -40,20 +70,20 @@ apiClient.interceptors.response.use(
                     throw new Error("refresh token 없음");
                 }
 
-                const res = await refreshToken({
-                    refreshToken: refreshTokenValue,
-                });
-
+                const res = await refreshToken({ refreshToken: refreshTokenValue });
                 const { accessToken, refreshToken: newRefreshToken } = res.data;
 
                 setTokens(accessToken, newRefreshToken);
 
-                originalRequest.headers.Authorization = `Bearer ${accessToken}`;
+                processQueue(null, accessToken);
 
                 return apiClient(originalRequest);
             } catch (err) {
+                processQueue(err, null);
                 clearTokens();
                 return Promise.reject(new Error("Session expired"));
+            } finally {
+                isRefreshing = false;
             }
         }
 
