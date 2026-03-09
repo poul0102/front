@@ -7,7 +7,7 @@ export function getErrorMessage(error: unknown): string {
 
         if (!res) return "요청 처리 중 오류가 발생했습니다.";
 
-        if (res.data && typeof res.data === "object") {
+        if (res.data && typeof res.data === "object" && !Array.isArray(res.data)) {
             const firstError = Object.values(res.data)[0];
 
             if (typeof firstError === "string") {
