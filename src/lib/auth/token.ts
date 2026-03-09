@@ -16,8 +16,8 @@ function getCookie(name: string) {
 }
 
 export function setTokens(accessToken: string, refreshToken: string) {
-    document.cookie = `${ACCESS_TOKEN}=${accessToken}; path=/; Secure; SameSite=Lax`;
-    document.cookie = `${REFRESH_TOKEN}=${refreshToken}; path=/; Secure; SameSite=Lax`;
+    document.cookie = `${ACCESS_TOKEN}=${encodeURIComponent(accessToken)}; path=/; Secure; SameSite=Lax`;
+    document.cookie = `${REFRESH_TOKEN}=${encodeURIComponent(refreshToken)}; path=/; Secure; SameSite=Lax`;
 }
 
 export function getAccessToken() {
