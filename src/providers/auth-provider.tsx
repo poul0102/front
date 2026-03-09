@@ -8,7 +8,6 @@ import { refreshToken } from "@/lib/api/auth/refreshApi";
 
 type AuthContextType = {
     isAuthenticated: boolean;
-    isLoading: boolean;
     login: (username: string, password: string) => Promise<void>;
     logout: () => Promise<void>;
 };
@@ -17,7 +16,6 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         const initializeAuth = async () => {
@@ -37,8 +35,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 console.error("자동 로그인 실패");
                 clearTokens();
                 setIsAuthenticated(false);
-            } finally {
-                setIsLoading(false);
             }
         };
 
@@ -69,7 +65,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     return (
-        <AuthContext.Provider value={{ isAuthenticated, isLoading, login, logout }}>
+        <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
             {children}
         </AuthContext.Provider>
     );
