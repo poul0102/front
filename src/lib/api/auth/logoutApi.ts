@@ -11,4 +11,4 @@ export const logout = async (
     );
 
     return res.data;
-}
+};

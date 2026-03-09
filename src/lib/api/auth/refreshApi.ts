@@ -11,4 +11,4 @@ export const refreshToken = async (
     );
 
     return res.data;
-}
+};

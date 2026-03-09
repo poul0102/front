@@ -11,4 +11,4 @@ export const signUp = async (
     );
 
     return res.data;
-}
+};
