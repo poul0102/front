@@ -81,6 +81,9 @@ apiClient.interceptors.response.use(
             } catch (err) {
                 processQueue(err, null);
                 clearTokens();
+                if (typeof window !== 'undefined') {
+                    window.location.href = '/login';
+                }
                 return Promise.reject(err);
             } finally {
                 isRefreshing = false;
