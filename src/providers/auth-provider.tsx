@@ -4,6 +4,7 @@ import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "@/lib/a
 import { createContext, useContext, useEffect, useState } from "react";
 import { login as loginApi } from "@/lib/api/auth/loginApi";
 import { logout as logoutApi } from "@/lib/api/auth/logoutApi";
+import { refreshToken } from "@/lib/api/auth/refreshApi";
 
 type AuthContextType = {
     isAuthenticated: boolean;
@@ -17,12 +18,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     useEffect(() => {
-        const token = getAccessToken();
-        const refreshToken = getRefreshToken();
+        const initializeAuth = async () => {
+            const accessToken = getAccessToken();
+            const refreshTokenValue = getRefreshToken();
 
-        if (token) {
-            setIsAuthenticated(true);
-        } else if (refreshToken) { }
+            if (accessToken) {
+                setIsAuthenticated(true);
+            } else if (refreshTokenValue) {
+                try {
+                    const res = await refreshToken({ refreshToken: refreshTokenValue });
+
+                    const { accessToken: newAccessToken, refreshToken: newRefreshToken } = res.data;
+
+                    setTokens(newAccessToken, newRefreshToken);
+
+                    setIsAuthenticated(true);
+                } catch (err) {
+                    console.error("자동 로그인 실패");
+                    clearTokens();
+                    setIsAuthenticated(false);
+                }
+            }
+        };
+
+        initializeAuth();
     }, []);
 
     const login = async (username: string, password: string) => {
