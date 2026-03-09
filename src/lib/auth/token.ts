@@ -5,21 +5,8 @@ function getCookie(name: string) {
     if (typeof document === 'undefined') {
         return null;
     }
-    const cookies = document.cookie.split(";");
-    for (const cookie of cookies) {
-        const trimmedCookie = cookie.trim();
-        const separatorIndex = trimmedCookie.indexOf("=");
-        if (separatorIndex === -1) {
-            continue;
-        }
-
-        const key = trimmedCookie.substring(0, separatorIndex);
-        if (key === name) {
-            return decodeURIComponent(trimmedCookie.substring(separatorIndex + 1));
-        }
-    }
-
-    return null;
+    const match = document.cookie.match(new RegExp('(^|;\\s*)' + name + '=([^;]*)'));
+    return match ? decodeURIComponent(match[2]) : null;
 }
 
 export function setTokens(accessToken: string, refreshToken: string) {
