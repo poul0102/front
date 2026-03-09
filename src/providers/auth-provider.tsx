@@ -42,8 +42,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             if (refreshToken) {
                 await logoutApi({ refreshToken });
             }
-        } catch (error) {
-            console.error("로그아웃 API 실패", error);
         } finally {
             clearTokens();
             setIsAuthenticated(false);

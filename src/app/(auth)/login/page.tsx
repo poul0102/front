@@ -4,8 +4,10 @@ import AuthForm from "@/components/domain/auth/AuthForm";
 import AuthInput from "@/components/domain/auth/AuthInput";
 import { LoginRequest } from "@/dto/auth.dto";
 import useForm from "@/hooks/useForm";
+import { getErrorMessage } from "@/lib/utils/getErrorMessage";
 import { useAuth } from "@/providers/auth-provider";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -23,10 +25,9 @@ export default function LoginPage() {
       await login(form.username, form.password);
 
       router.push("/");
-      router.refresh();
     } catch (error) {
-      console.error("로그인 실패", error);
-      alert("아이디 또는 비밀번호가 올바르지 않습니다.");
+      const message = getErrorMessage(error);
+      toast.error(message);
     }
   };
 

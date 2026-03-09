@@ -7,6 +7,7 @@ import useForm from "@/hooks/useForm";
 import { signUp } from "@/lib/api/auth/signUpApi";
 import { getErrorMessage } from "@/lib/utils/getErrorMessage";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -22,14 +23,11 @@ export default function SignUpPage() {
 
     try {
       await signUp(form);
-
-      alert("회원가입이 완료되었습니다.");
-
+      toast.success("회원가입이 완료되었습니다.");
       router.push("/login");
     } catch (error) {
-      console.error("회원가입 실패", error);
-      
-      alert(getErrorMessage(error));
+      const message = getErrorMessage(error);
+      toast.error(message);
     }
   };
 

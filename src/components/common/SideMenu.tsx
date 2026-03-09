@@ -1,8 +1,10 @@
 "use client";
 
+import { getErrorMessage } from "@/lib/utils/getErrorMessage";
 import { useAuth } from "@/providers/auth-provider";
 import { KeyRound, LogOut, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 interface Props {
     open: boolean;
@@ -27,7 +29,8 @@ export default function SideMenu({ open, setOpen }: Props) {
 
             router.push("/login");
         } catch (error) {
-            console.error("로그아웃 실패", error);
+            const message = getErrorMessage(error);
+            toast.error(message || "로그아웃 중 오류가 발생했습니다.");
         }
     };
 
