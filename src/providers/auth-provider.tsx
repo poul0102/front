@@ -32,7 +32,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                     setIsAuthenticated(true);
                 }
             } catch (err) {
-                console.error("자동 로그인 실패");
                 clearTokens();
                 setIsAuthenticated(false);
             }
