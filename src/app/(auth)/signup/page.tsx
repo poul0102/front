@@ -4,19 +4,33 @@ import AuthForm from "@/components/domain/auth/AuthForm";
 import AuthInput from "@/components/domain/auth/AuthInput";
 import { SignUpRequest } from "@/dto/auth.dto";
 import useForm from "@/hooks/useForm";
+import { signUp } from "@/lib/api/auth/signUpApi";
+import { getErrorMessage } from "@/lib/utils/getErrorMessage";
+import { useRouter } from "next/navigation";
 
 export default function SignUpPage() {
+  const router = useRouter();
+
   const { form, handleChange } = useForm<SignUpRequest>({
     username: "",
     password: "",
     name: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // TODO: 나중에 API 요청 자리
-    console.log("signup request", form);
+    try {
+      await signUp(form);
+
+      alert("회원가입이 완료되었습니다.");
+
+      router.push("/login");
+    } catch (error) {
+      console.error("회원가입 실패", error);
+      
+      alert(getErrorMessage(error));
+    }
   };
 
   return (

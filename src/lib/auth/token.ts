@@ -1,0 +1,34 @@
+const ACCESS_TOKEN = "accessToken";
+const REFRESH_TOKEN = "refreshToken";
+
+function getCookie(name: string) {
+    const cookies = document.cookie.split("; ");
+
+    for (const cookie of cookies) {
+        const [key, value] = cookie.split("=");
+
+        if (key === name) {
+            return value;
+        }
+    }
+
+    return null;
+}
+
+export function setTokens(accessToken: string, refreshToken: string) {
+    document.cookie = `${ACCESS_TOKEN}=${accessToken}; path=/`;
+    document.cookie = `${REFRESH_TOKEN}=${refreshToken}; path=/`;
+}
+
+export function getAccessToken() {
+    return getCookie(ACCESS_TOKEN);
+}
+
+export function getRefreshToken() {
+    return getCookie(REFRESH_TOKEN);
+}
+
+export function clearTokens() {
+    document.cookie = "accessToken=; path=/; max-age=0";
+    document.cookie = "refreshToken=; path=/; max-age=0";
+}

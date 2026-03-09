@@ -1,4 +1,4 @@
-import { fetchMedicineAutoComplete } from "@/lib/api/medicineAutoCompleteApi";
+import { fetchMedicineAutoComplete } from "@/lib/api/medicine/medicineAutoCompleteApi";
 import { toAutoCompleteMedicineList } from "@/mappers/medicineMapper";
 import { useQuery } from "@tanstack/react-query"
 
