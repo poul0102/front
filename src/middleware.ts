@@ -5,7 +5,7 @@ const PUBLIC_PATHS = ["/login", "/signup"];
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const accessToken = request.cookies.get("accessToken");
+  const accessToken = request.cookies.get("accessToken")?.value;
 
   const isPublic = PUBLIC_PATHS.some((path) => pathname.startsWith(path));
 
