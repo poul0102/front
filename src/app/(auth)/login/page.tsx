@@ -4,7 +4,6 @@ import AuthForm from "@/components/domain/auth/AuthForm";
 import AuthInput from "@/components/domain/auth/AuthInput";
 import { LoginRequest } from "@/dto/auth.dto";
 import useForm from "@/hooks/useForm";
-import { getErrorMessage } from "@/lib/utils/getErrorMessage";
 import { useAuth } from "@/providers/auth-provider";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -26,12 +25,7 @@ export default function LoginPage() {
 
       router.push("/");
     } catch (error) {
-      const message = getErrorMessage(error);
-      toast.error(message);
-
-      if (error instanceof Error && error.message === "Session expired") {
-        router.push("/login");
-      }
+      toast.error("아이디 또는 비밀번호가 올바르지 않습니다.", { duration: 4000 });
     }
   };
 
