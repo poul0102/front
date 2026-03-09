@@ -38,12 +38,10 @@ const processQueue = (error: any, token: string | null = null) => {
 
 apiClient.interceptors.request.use((config) => {
     const token = getAccessToken();
-
     if (token) {
         config.headers = config.headers || {};
         config.headers.Authorization = `Bearer ${token}`;
     }
-
     return config;
 });
 
@@ -52,7 +50,9 @@ apiClient.interceptors.response.use(
     async (error) => {
         const originalRequest = error.config;
 
-        if (error.response?.status === 401 && !originalRequest._retry) {
+        const isRefreshCall = originalRequest.utl?.includes("/api/auth/refresh");
+
+        if (error.response?.status === 401 && !originalRequest._retry && !isRefreshCall) {
             originalRequest._retry = true;
 
             if (isRefreshing) {
