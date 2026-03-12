@@ -80,10 +80,11 @@ apiClient.interceptors.response.use(
             } catch (err) {
                 processQueue(err, null);
                 clearTokens();
-                if (typeof window !== 'undefined') {
-                    window.location.href = '/login';
-                }
-                return Promise.reject(err);
+                
+                const sessionExpiredError = new Error("세션이 만료되었습니다. 다시 로그인해주세요.");
+                sessionExpiredError.name = 'SessionExpiredError';
+                
+                return Promise.reject(sessionExpiredError);
             } finally {
                 isRefreshing = false;
             }
