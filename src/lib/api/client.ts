@@ -48,6 +48,10 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
     (response: AxiosResponse) => response,
     async (error) => {
+        if (typeof window === 'undefined') {
+            return Promise.reject(error);
+        }
+
         const originalRequest = error.config;
 
         const isRefreshCall = originalRequest.url?.includes("/api/auth/refresh");
