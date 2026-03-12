@@ -1,4 +1,4 @@
-import { fetchMedicines } from "@/lib/api/medicineApi";
+import { fetchMedicines } from "@/lib/api/medicine/medicineApi";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 export function useMedicineList(keyword?: string) {

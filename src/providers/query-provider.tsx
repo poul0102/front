@@ -1,6 +1,6 @@
 "use client";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { useState } from "react";
 
@@ -12,6 +12,24 @@ export default function QueryProvider({ children }: Props) {
     const [queryClient] = useState(
         () =>
             new QueryClient({
+                queryCache: new QueryCache({
+                    onError: (error: any) => {
+                        if (error.name === 'SessionExpiredError') {
+                            if (typeof window !== 'undefined') {
+                                window.location.href = '/login';
+                            }
+                        }
+                    },
+                }),
+                mutationCache: new MutationCache({
+                    onError: (error: any) => {
+                        if (error.name === 'SessionExpiredError') {
+                            if (typeof window !== 'undefined') {
+                                window.location.href = '/login';
+                            }
+                        }
+                    },
+                }),
                 defaultOptions: {
                     queries: {
                         staleTime: STALE_TIME_MS,

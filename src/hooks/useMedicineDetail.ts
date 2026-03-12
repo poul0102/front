@@ -1,4 +1,4 @@
-import { fetchMedicineDetail } from "@/lib/api/medicineDetailApi"
+import { fetchMedicineDetail } from "@/lib/api/medicine/medicineDetailApi"
 import { toMedicineDetail } from "@/mappers/medicineMapper";
 import { MedicineDetail } from "@/types/medicine";
 import { useQuery } from "@tanstack/react-query"

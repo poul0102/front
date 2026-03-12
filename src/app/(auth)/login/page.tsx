@@ -4,18 +4,30 @@ import AuthForm from "@/components/domain/auth/AuthForm";
 import AuthInput from "@/components/domain/auth/AuthInput";
 import { LoginRequest } from "@/dto/auth.dto";
 import useForm from "@/hooks/useForm";
+import { useAuth } from "@/providers/auth-provider";
+import { useRouter } from "next/navigation";
+import { getErrorMessage } from "@/lib/utils/getErrorMessage";
+import toast from "react-hot-toast";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const { login } = useAuth();
+
   const { form, handleChange } = useForm<LoginRequest>({
     username: "",
     password: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // TODO: 나중에 API 요청 자리
-    console.log("login request", form);
+    try {
+      await login(form.username, form.password);
+
+      router.push("/");
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    }
   };
 
   return (

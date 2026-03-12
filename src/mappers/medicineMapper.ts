@@ -1,6 +1,4 @@
-import { MedicineDto } from "@/dto/medicine.dto";
-import { MedicineAutoCompleteDto } from "@/dto/medicineAutoComplete.dto";
-import { MedicineDetailDto } from "@/dto/medicineDetail.dto";
+import { MedicineAutoCompleteDto, MedicineDetailDto, MedicineDto } from "@/dto/medicine.dto";
 import { AutoCompleteMedicine, Medicine, MedicineDetail } from "@/types/medicine";
 
 export function toMedicine(dto: MedicineDto): Medicine {

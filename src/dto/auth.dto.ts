@@ -1,16 +1,24 @@
-export type LoginRequest = {
+export interface LoginRequest {
   username: string;
   password: string;
-};
+}
 
-export type LoginResponse = {
+export interface LoginResponse {
   accessToken: string;
-  refreshToken: string;
   role: string;
-};
+}
 
-export type SignUpRequest = {
+export interface SignUpRequest {
   username: string;
   password: string;
   name: string;
-};
+}
+
+export interface RefreshRequest {}
+
+export interface RefreshResponse {
+  accessToken: string;
+}
+
+export interface LogoutRequest {}
+

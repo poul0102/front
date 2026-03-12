@@ -1,6 +1,10 @@
 "use client";
 
+import { getErrorMessage } from "@/lib/utils/getErrorMessage";
+import { useAuth } from "@/providers/auth-provider";
 import { KeyRound, LogOut, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 interface Props {
     open: boolean;
@@ -8,6 +12,8 @@ interface Props {
 }
 
 export default function SideMenu({ open, setOpen }: Props) {
+    const { logout } = useAuth();
+    const router = useRouter();
 
     // TODO: 실제 사용자 정보를 가져오는 로직으로 대체 필요
     const user = {
@@ -15,16 +21,29 @@ export default function SideMenu({ open, setOpen }: Props) {
         id: "test01"
     };
 
+    const handleLogout = async () => {
+        try {
+            await logout();
+
+            setOpen(false);
+
+            router.push("/login");
+        } catch (error) {
+            const message = getErrorMessage(error);
+            toast.error(message || "로그아웃 중 오류가 발생했습니다.");
+        }
+    };
+
     return (
         <>
             {open && (
-                <div 
+                <div
                     onClick={() => setOpen(false)}
                     className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
                 />
             )}
 
-            <div 
+            <div
                 className={`fixed top-0 right-0 h-full w-72 bg-white shadow-xl z-50
                     transform transition-transform duration-300
                     ${open ? "translate-x-0" : "translate-x-full"}`}
@@ -49,19 +68,21 @@ export default function SideMenu({ open, setOpen }: Props) {
                         </div>
                     </div>
                 </div>
-                
+
                 <div className="flex flex-col p-4 gap-4">
                     <button type="button" className="flex items-center gap-3 p-2 rounded-lg">
                         <KeyRound size={18} />
                         비밀번호 변경
                     </button>
 
-                    <button type="button" className="flex items-center gap-3 p-2 rounded-lg text-red-500">
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="flex items-center gap-3 p-2 rounded-lg text-red-500">
                         <LogOut size={18} />
                         로그아웃
                     </button>
                 </div>
-
             </div>
         </>
     )
