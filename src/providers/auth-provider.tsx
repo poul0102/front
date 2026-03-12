@@ -8,6 +8,7 @@ import { refreshToken } from "@/lib/api/auth/refreshApi";
 
 type AuthContextType = {
     isAuthenticated: boolean;
+    isLoading: boolean;
     login: (username: string, password: string) => Promise<void>;
     logout: () => Promise<void>;
 };
@@ -15,7 +16,10 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [authState, setAuthState] = useState({
+        isAuthenticated: false,
+        isLoading: true,
+    });
 
     useEffect(() => {
         const initializeAuth = async () => {
@@ -23,23 +27,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 const accessToken = getAccessToken();
 
                 if (accessToken) {
-                    setIsAuthenticated(true);
+                    setAuthState({ isAuthenticated: true, isLoading: false });
                 } else {
-                    // Access token is missing, attempt to refresh using the HttpOnly cookie
                     try {
                         const res = await refreshToken();
                         const { accessToken: newAccessToken } = res.data;
                         setTokens(newAccessToken);
-                        setIsAuthenticated(true);
+                        setAuthState({ isAuthenticated: true, isLoading: false });
                     } catch (refreshErr) {
-                        // Refresh failed, meaning refreshToken is also absent/invalid
                         clearTokens();
-                        setIsAuthenticated(false);
+                        setAuthState({ isAuthenticated: false, isLoading: false });
                     }
                 }
             } catch (err) {
                 clearTokens();
-                setIsAuthenticated(false);
+                setAuthState({ isAuthenticated: false, isLoading: false });
             }
         };
 
@@ -53,7 +55,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         setTokens(accessToken);
 
-        setIsAuthenticated(true);
+        setAuthState({ isAuthenticated: true, isLoading: false });
     };
 
     const logout = async () => {
@@ -61,12 +63,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             await logoutApi();
         } finally {
             clearTokens();
-            setIsAuthenticated(false);
+            setAuthState({ isAuthenticated: false, isLoading: false });
         }
     };
 
     return (
-        <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+        <AuthContext.Provider value={{ ...authState, login, logout }}>
             {children}
         </AuthContext.Provider>
     );
