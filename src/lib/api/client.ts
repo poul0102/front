@@ -50,9 +50,10 @@ apiClient.interceptors.response.use(
     async (error) => {
         const originalRequest = error.config;
 
-        const isRefreshCall = originalRequest.utl?.includes("/api/auth/refresh");
+        const isRefreshCall = originalRequest.url?.includes("/api/auth/refresh");
+        const isLoginCall = originalRequest.url?.includes("/api/auth/login");
 
-        if (error.response?.status === 401 && !originalRequest._retry && !isRefreshCall) {
+        if (error.response?.status === 401 && !originalRequest._retry && !isRefreshCall && !isLoginCall) {
             originalRequest._retry = true;
 
             if (isRefreshing) {

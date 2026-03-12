@@ -6,6 +6,7 @@ import { LoginRequest } from "@/dto/auth.dto";
 import useForm from "@/hooks/useForm";
 import { useAuth } from "@/providers/auth-provider";
 import { useRouter } from "next/navigation";
+import { getErrorMessage } from "@/lib/utils/getErrorMessage";
 import toast from "react-hot-toast";
 
 export default function LoginPage() {
@@ -25,7 +26,7 @@ export default function LoginPage() {
 
       router.push("/");
     } catch (error) {
-      toast.error("아이디 또는 비밀번호가 올바르지 않습니다.", { duration: 4000 });
+      toast.error(getErrorMessage(error), { duration: 4000 });
     }
   };
 
