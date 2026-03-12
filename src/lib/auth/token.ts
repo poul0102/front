@@ -25,5 +25,6 @@ export function clearTokens() {
     if (typeof document === 'undefined') {
         return
     }
-    document.cookie = "accessToken=; path=/; max-age=0; Secure; SameSite=Lax";
+    document.cookie = `${ACCESS_TOKEN_COOKIE_KEY}=; path=/; max-age=0; Secure; SameSite=Lax`;
+    document.cookie = `${REFRESH_TOKEN_COOKIE_KEY}=; path=/; max-age=0; Secure; SameSite=Lax`;
 }
