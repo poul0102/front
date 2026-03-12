@@ -7,7 +7,7 @@ export interface MedicineDto {
 
 export interface MedicineAutoCompleteDto {
     itemName: string;
-};
+}
 
 export interface MedicineDetailDto {
     id: number;
