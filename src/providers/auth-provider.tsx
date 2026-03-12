@@ -1,6 +1,6 @@
 "use client";
 
-import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "@/lib/auth/token";
+import { clearTokens, getAccessToken, setTokens } from "@/lib/auth/token";
 import { createContext, useContext, useEffect, useState } from "react";
 import { login as loginApi } from "@/lib/api/auth/loginApi";
 import { logout as logoutApi } from "@/lib/api/auth/logoutApi";
@@ -21,15 +21,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const initializeAuth = async () => {
             try {
                 const accessToken = getAccessToken();
-                const refreshTokenValue = getRefreshToken();
 
                 if (accessToken) {
                     setIsAuthenticated(true);
-                } else if (refreshTokenValue) {
-                    const res = await refreshToken({ refreshToken: refreshTokenValue });
-                    const { accessToken: newAccessToken, refreshToken: newRefreshToken } = res.data;
-                    setTokens(newAccessToken, newRefreshToken);
-                    setIsAuthenticated(true);
+                } else {
+                    // Access token is missing, attempt to refresh using the HttpOnly cookie
+                    try {
+                        const res = await refreshToken();
+                        const { accessToken: newAccessToken } = res.data;
+                        setTokens(newAccessToken);
+                        setIsAuthenticated(true);
+                    } catch (refreshErr) {
+                        // Refresh failed, meaning refreshToken is also absent/invalid
+                        clearTokens();
+                        setIsAuthenticated(false);
+                    }
                 }
             } catch (err) {
                 clearTokens();
@@ -43,20 +49,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const login = async (username: string, password: string) => {
         const res = await loginApi({ username, password });
 
-        const { accessToken, refreshToken } = res.data;
+        const { accessToken } = res.data;
 
-        setTokens(accessToken, refreshToken);
+        setTokens(accessToken);
 
         setIsAuthenticated(true);
     };
 
     const logout = async () => {
         try {
-            const refreshToken = getRefreshToken();
-
-            if (refreshToken) {
-                await logoutApi({ refreshToken });
-            }
+            await logoutApi();
         } finally {
             clearTokens();
             setIsAuthenticated(false);

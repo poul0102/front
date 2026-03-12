@@ -5,7 +5,6 @@ export interface LoginRequest {
 
 export interface LoginResponse {
   accessToken: string;
-  refreshToken: string;
   role: string;
 };
 
@@ -15,16 +14,11 @@ export interface SignUpRequest {
   name: string;
 };
 
-export interface RefreshRequest {
-  refreshToken: string;
-};
+export interface RefreshRequest {}
 
 export interface RefreshResponse {
   accessToken: string;
-  refreshToken: string;
-};
+}
 
-export interface LogoutRequest {
-  refreshToken: string;
-};
+export interface LogoutRequest {}
 

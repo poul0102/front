@@ -1,6 +1,6 @@
 import { API_TIMEOUT_MS } from "@/constants/api";
 import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
-import { clearTokens, getAccessToken, getRefreshToken, setTokens } from "../auth/token";
+import { clearTokens, getAccessToken, setTokens } from "../auth/token";
 import { refreshToken } from "./auth/refreshApi";
 
 const baseURL = process.env.NEXT_PUBLIC_API_URL;
@@ -69,16 +69,10 @@ apiClient.interceptors.response.use(
             isRefreshing = true;
 
             try {
-                const refreshTokenValue = getRefreshToken();
+                const res = await refreshToken();
+                const { accessToken } = res.data;
 
-                if (!refreshTokenValue) {
-                    throw new Error("refresh token 없음");
-                }
-
-                const res = await refreshToken({ refreshToken: refreshTokenValue });
-                const { accessToken, refreshToken: newRefreshToken } = res.data;
-
-                setTokens(accessToken, newRefreshToken);
+                setTokens(accessToken);
 
                 processQueue(null, accessToken);
 
