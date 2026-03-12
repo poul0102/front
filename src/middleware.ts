@@ -9,7 +9,7 @@ export function middleware(request: NextRequest) {
   const accessToken = request.cookies.get(ACCESS_TOKEN_COOKIE_KEY)?.value;
   const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE_KEY)?.value;
 
-  const isPublic = PUBLIC_PATHS.some((path) => pathname.startsWith(path));
+  const isPublic = PUBLIC_PATHS.includes(pathname);
 
   if (!accessToken && !refreshToken && !isPublic) {
     return NextResponse.redirect(new URL("/login", request.url));
