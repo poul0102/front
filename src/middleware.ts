@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ACCESS_TOKEN_COOKIE_KEY, REFRESH_TOKEN_COOKIE_KEY } from "./lib/auth/token";
 
 const PUBLIC_PATHS = ["/login", "/signup"];
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const accessToken = request.cookies.get("accessToken")?.value;
-  const refreshToken = request.cookies.get("refreshToken")?.value;
+  const accessToken = request.cookies.get(ACCESS_TOKEN_COOKIE_KEY)?.value;
+  const refreshToken = request.cookies.get(REFRESH_TOKEN_COOKIE_KEY)?.value;
 
   const isPublic = PUBLIC_PATHS.some((path) => pathname.startsWith(path));
 

@@ -1,4 +1,5 @@
-const ACCESS_TOKEN = "accessToken";
+export const ACCESS_TOKEN_COOKIE_KEY = "accessToken";
+export const REFRESH_TOKEN_COOKIE_KEY = "refreshToken";
 
 function getCookie(name: string) {
     if (typeof document === 'undefined') {
@@ -13,11 +14,11 @@ export function setTokens(accessToken: string) {
         return;
     }
 
-    document.cookie = `${ACCESS_TOKEN}=${encodeURIComponent(accessToken)}; path=/; Secure; SameSite=Lax`;
+    document.cookie = `${ACCESS_TOKEN_COOKIE_KEY}=${encodeURIComponent(accessToken)}; path=/; Secure; SameSite=Lax`;
 }
 
 export function getAccessToken() {
-    return getCookie(ACCESS_TOKEN);
+    return getCookie(ACCESS_TOKEN_COOKIE_KEY);
 }
 
 export function clearTokens() {
