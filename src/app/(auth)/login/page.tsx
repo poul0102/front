@@ -26,7 +26,7 @@ export default function LoginPage() {
 
       router.push("/");
     } catch (error) {
-      toast.error(getErrorMessage(error), { duration: 4000 });
+      toast.error(getErrorMessage(error));
     }
   };
 
