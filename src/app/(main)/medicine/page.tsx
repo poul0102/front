@@ -4,7 +4,7 @@ import ContentWrapper from "@/components/common/ContentWrapper";
 import MedicineList from "@/components/domain/medicine/MedicineList";
 import SearchBar from "@/components/common/SearchBar";
 import { useCallback, useState } from "react";
-import MedicineAutoComplete from "@/components/domain/medicine/AutoCompleteList";
+import MedicineAutoComplete from "@/components/domain/medicine/MedicineAutoComplete";
 
 export default function MedicinePage() {
   const [keyword, setKeyword] = useState("");

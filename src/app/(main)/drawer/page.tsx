@@ -1,9 +1,42 @@
+"use client";
+
 import ContentWrapper from "@/components/common/ContentWrapper";
+import SearchBar from "@/components/common/SearchBar";
+import DrawerAutoComplete from "@/components/domain/drawer/DrawerAutoComplete";
+import DrawerMedicineList from "@/components/domain/drawer/DrawerMedicineList";
+import { useCallback, useState } from "react";
 
 export default function DrawerPage() {
+  const [keyword, setKeyword] = useState("");
+  const [searchKeyword, setSearchKeyword] = useState("");
+
+  const handleAction = useCallback((searchTerm: string) => {
+    setSearchKeyword(searchTerm);
+    setKeyword("");
+  }, []);
+
   return (
     <ContentWrapper>
-      약품 서랍 페이지
+
+      <div className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-[92%] max-w-md">
+        <SearchBar
+          keyword={keyword}
+          setKeyword={setKeyword}
+          onSearch={() => handleAction(keyword)}
+        />
+
+        {keyword && (
+          <DrawerAutoComplete
+            keyword={keyword}
+            onSelect={handleAction}
+          />
+        )}
+      </div>
+
+      <div className="pt-14">
+        <DrawerMedicineList keyword={searchKeyword} />
+      </div>
+
     </ContentWrapper>
   );
 }

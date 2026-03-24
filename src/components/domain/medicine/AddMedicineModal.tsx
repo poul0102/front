@@ -1,10 +1,12 @@
 "use client";
 
 import ModalLayout from "@/components/common/ModalLayout";
+import { Medicine } from "@/types/medicine";
 import { useEffect, useState } from "react";
 
 type Props = {
     isOpen: boolean;
+    medicine: Medicine | null;
     onClose: () => void;
     onConfirm: (data: {
         expirationDate: string;
@@ -12,18 +14,18 @@ type Props = {
     }) => void;
 }
 
-export default function AddMedicineModal({ isOpen, onClose, onConfirm }: Props) {
+export default function AddMedicineModal({ isOpen, medicine, onClose, onConfirm }: Props) {
     const [expirationDate, setExpirationDate] = useState("");
     const [quantity, setQuantity] = useState("1");
 
     useEffect(() => {
-        if (isOpen) {
+        if (isOpen && medicine) {
             setExpirationDate("");
             setQuantity("1");
         }
-    }, [isOpen]);
+    }, [isOpen, medicine]);
 
-    if (!isOpen) return null;
+    if (!isOpen || !medicine) return null;
 
     const isValid = expirationDate && Number(quantity) > 0;
 
@@ -32,6 +34,10 @@ export default function AddMedicineModal({ isOpen, onClose, onConfirm }: Props) 
             <h2 className="text-lg font-semibold mb-4">
                 약품 추가
             </h2>
+
+            <p className="mb-6 font-medium">
+                {medicine.name}
+            </p>
 
             <div className="mb-4">
                 <label className="text-sm text-gray-600">

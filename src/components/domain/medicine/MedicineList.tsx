@@ -102,6 +102,7 @@ export default function MedicineList({ keyword }: Props) {
             {isModalOpen && selectedMedicine && (
                 <AddMedicineModal
                     isOpen={isModalOpen}
+                    medicine={selectedMedicine}
                     onClose={handleModalClose}
                     onConfirm={handleConfirm}
                 />
