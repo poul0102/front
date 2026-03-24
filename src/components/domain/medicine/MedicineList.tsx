@@ -1,10 +1,11 @@
-import MedicineItem from "./MedicineItem";
+import MedicineItem from "../../common/medicine/MedicineItem";
 import { useMedicineList } from "@/hooks/useMedicineList";
-import LoadMoreTrigger from "./LoadMoreTrigger";
+import LoadMoreTrigger from "../../common/medicine/LoadMoreTrigger";
 import { useCallback, useState } from "react";
 import MedicineDetail from "./MedicineDetail";
 import { Medicine } from "@/types/medicine";
 import AddMedicineModal from "./AddMedicineModal";
+import AddMedicineButton from "./AddMedicineButton";
 
 type Props = {
     keyword?: string;
@@ -66,9 +67,17 @@ export default function MedicineList({ keyword }: Props) {
             {medicines.map((medicine) => (
                 <MedicineItem
                     key={medicine.id}
-                    medicine={medicine}
-                    onClick={handleItemClick}
-                    onAdd={handleAddClick}
+                    name={medicine.name}
+                    subText={medicine.company}
+                    onClick={() => handleItemClick(medicine.id)}
+                    rightSlot={
+                        <AddMedicineButton
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleAddClick(medicine);
+                            }}
+                        />
+                    }
                 />
             ))}
 
