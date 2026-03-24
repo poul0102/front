@@ -3,6 +3,7 @@ import { useMedicineList } from "@/hooks/useMedicineList";
 import LoadMoreTrigger from "./LoadMoreTrigger";
 import { useCallback, useState } from "react";
 import MedicineDetail from "./MedicineDetail";
+import { Medicine } from "@/types/medicine";
 
 type Props = {
     keyword?: string;
@@ -11,8 +12,12 @@ type Props = {
 export default function MedicineList({ keyword }: Props) {
     const [selectedId, setSelectedId] = useState<number | null>(null);
 
-    const handleItemClick = useCallback((id : number) => {
+    const handleItemClick = useCallback((id: number) => {
         setSelectedId(id);
+    }, []);
+
+    const handleAdd = useCallback((medicine: Medicine) => {
+        console.log("서랍에 추가:", medicine);
     }, []);
 
     const handleDetailClose = useCallback(() => {
@@ -36,6 +41,7 @@ export default function MedicineList({ keyword }: Props) {
                     key={medicine.id}
                     medicine={medicine}
                     onClick={handleItemClick}
+                    onAdd={handleAdd}
                 />
             ))}
 
