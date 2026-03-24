@@ -1,7 +1,6 @@
 import ModalLayout from "@/components/common/ModalLayout";
 import { useMedicineDetail } from "@/hooks/useMedicineDetail";
 import { X } from "lucide-react";
-import { useEffect, useRef } from "react";
 
 type Props = {
     medicineId: number;
@@ -10,25 +9,6 @@ type Props = {
 
 export default function MedicineDetail({ medicineId, onClose }: Props) {
     const { data, isLoading, isError } = useMedicineDetail(medicineId);
-    const modalRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
-            if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
-                onClose();
-            }
-        }
-        const handleEsc = (e: KeyboardEvent) => {
-            if (e.key === "Escape") onClose();
-        };
-
-        document.addEventListener("mousedown", handleClickOutside);
-        document.addEventListener("keydown", handleEsc);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-            document.removeEventListener("keydown", handleEsc);
-        };
-    }, [onClose]);
 
     if (isLoading) return <div>로딩 중...</div>;
     if (isError || !data) return <div>약품 정보를 가져오지 못했습니다.</div>;
