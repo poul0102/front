@@ -22,10 +22,15 @@ export default function MedicineFormModal({ mode, isOpen, medicine, onClose, onC
     // TODO: 초기값은 DB에 저장된 값으로 세팅 (edit 모드일 경우)
     useEffect(() => {
         if (isOpen && medicine) {
-            setExpirationDate("");
-            setQuantity("1");
+            if (mode === "edit") {
+                setExpirationDate("");
+                setQuantity("1");
+            } else {
+                setExpirationDate("");
+                setQuantity("1");
+            }
         }
-    }, [isOpen, medicine]);
+    }, [isOpen, medicine, mode]);
 
     if (!isOpen || !medicine) return null;
 
