@@ -4,6 +4,7 @@ import LoadMoreTrigger from "./LoadMoreTrigger";
 import { useCallback, useState } from "react";
 import MedicineDetail from "./MedicineDetail";
 import { Medicine } from "@/types/medicine";
+import AddMedicineModal from "./AddMedicineModal";
 
 type Props = {
     keyword?: string;
@@ -11,18 +12,44 @@ type Props = {
 
 export default function MedicineList({ keyword }: Props) {
     const [selectedId, setSelectedId] = useState<number | null>(null);
+    const [selectedMedicine, setSelectedMedicine] = useState<Medicine | null>(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
     const handleItemClick = useCallback((id: number) => {
         setSelectedId(id);
     }, []);
 
-    const handleAdd = useCallback((medicine: Medicine) => {
-        console.log("서랍에 추가:", medicine);
-    }, []);
-
     const handleDetailClose = useCallback(() => {
         setSelectedId(null);
     }, []);
+
+    const handleAddClick = useCallback((medicine: Medicine) => {
+        setSelectedMedicine(medicine);
+        setIsModalOpen(true);
+    }, []);
+
+    const handleModalClose = useCallback(() => {
+        setIsModalOpen(false);
+        setSelectedMedicine(null);
+    }, []);
+
+    const handleConfirm = useCallback((data: {
+        expirationDate: string;
+        quantity: number;
+    }) => {
+        if (!selectedMedicine) return;
+
+        const payload = {
+            medicineId: selectedMedicine.id,
+            name: selectedMedicine.name,
+            ...data,
+        };
+
+        // TODO: API 호출 위치
+        console.log("저장 데이터:", payload);
+
+        handleModalClose();
+    }, [selectedMedicine, handleModalClose]);
 
     const {
         data,
@@ -41,7 +68,7 @@ export default function MedicineList({ keyword }: Props) {
                     key={medicine.id}
                     medicine={medicine}
                     onClick={handleItemClick}
-                    onAdd={handleAdd}
+                    onAdd={handleAddClick}
                 />
             ))}
 
@@ -60,6 +87,14 @@ export default function MedicineList({ keyword }: Props) {
                 <MedicineDetail
                     medicineId={selectedId}
                     onClose={handleDetailClose}
+                />
+            )}
+
+            {isModalOpen && selectedMedicine && (
+                <AddMedicineModal
+                    isOpen={isModalOpen}
+                    onClose={handleModalClose}
+                    onConfirm={handleConfirm}
                 />
             )}
         </div>
