@@ -6,6 +6,7 @@ import MedicineDetail from "./MedicineDetail";
 import { Medicine } from "@/types/medicine";
 import MedicineFormModal from "@/components/common/medicine/MedicineFormModal";
 import AddMedicineButton from "./AddMedicineButton";
+import { useAddDrawerMedicine } from "@/hooks/useAddDrawerMedicine";
 
 type Props = {
     keyword?: string;
@@ -34,23 +35,21 @@ export default function MedicineList({ keyword }: Props) {
         setSelectedMedicine(null);
     }, []);
 
+    const { mutate: addMedicine } = useAddDrawerMedicine();
     const handleConfirm = useCallback((data: {
         expirationDate: string;
         quantity: number;
     }) => {
         if (!selectedMedicine) return;
 
-        const payload = {
-            medicineId: selectedMedicine.id,
-            name: selectedMedicine.name,
-            ...data,
-        };
-
-        // TODO: API 호출 위치
-        console.log("저장 데이터:", payload);
+        addMedicine({
+            itemSeq: selectedMedicine.seq,
+            expirationDate: data.expirationDate,
+            quantity: data.quantity,
+        });
 
         handleModalClose();
-    }, [selectedMedicine, handleModalClose]);
+    }, [selectedMedicine, handleModalClose, addMedicine]);
 
     const {
         data,

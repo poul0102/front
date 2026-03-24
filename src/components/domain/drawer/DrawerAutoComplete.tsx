@@ -1,5 +1,5 @@
 import AutoCompleteList from "@/components/common/AutoCompleteList";
-import { useMedicineAutoComplete } from "@/hooks/useMedicineAutoComplete";
+import { useDrawerAutoComplete } from "@/hooks/useDrawerAutoComplete";
 
 type Props = {
     keyword: string;
@@ -7,8 +7,7 @@ type Props = {
 };
 
 export default function DrawerAutoComplete({ keyword, onSelect }: Props) {
-    // TODO: useDrawerAutoComplete로 변경
-    const { data, isLoading } = useMedicineAutoComplete(keyword);
+    const { data, isLoading } = useDrawerAutoComplete(keyword);
 
     if (!keyword) return null;
 
