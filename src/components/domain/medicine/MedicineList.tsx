@@ -1,8 +1,11 @@
-import MedicineItem from "./MedicineItem";
+import MedicineItem from "../../common/medicine/MedicineItem";
 import { useMedicineList } from "@/hooks/useMedicineList";
-import LoadMoreTrigger from "./LoadMoreTrigger";
+import LoadMoreTrigger from "../../common/medicine/LoadMoreTrigger";
 import { useCallback, useState } from "react";
 import MedicineDetail from "./MedicineDetail";
+import { Medicine } from "@/types/medicine";
+import MedicineFormModal from "@/components/common/medicine/MedicineFormModal";
+import AddMedicineButton from "./AddMedicineButton";
 
 type Props = {
     keyword?: string;
@@ -10,14 +13,44 @@ type Props = {
 
 export default function MedicineList({ keyword }: Props) {
     const [selectedId, setSelectedId] = useState<number | null>(null);
+    const [selectedMedicine, setSelectedMedicine] = useState<Medicine | null>(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const handleItemClick = useCallback((id : number) => {
+    const handleItemClick = useCallback((id: number) => {
         setSelectedId(id);
     }, []);
 
     const handleDetailClose = useCallback(() => {
         setSelectedId(null);
     }, []);
+
+    const handleAddClick = useCallback((medicine: Medicine) => {
+        setSelectedMedicine(medicine);
+        setIsModalOpen(true);
+    }, []);
+
+    const handleModalClose = useCallback(() => {
+        setIsModalOpen(false);
+        setSelectedMedicine(null);
+    }, []);
+
+    const handleConfirm = useCallback((data: {
+        expirationDate: string;
+        quantity: number;
+    }) => {
+        if (!selectedMedicine) return;
+
+        const payload = {
+            medicineId: selectedMedicine.id,
+            name: selectedMedicine.name,
+            ...data,
+        };
+
+        // TODO: API 호출 위치
+        console.log("저장 데이터:", payload);
+
+        handleModalClose();
+    }, [selectedMedicine, handleModalClose]);
 
     const {
         data,
@@ -34,8 +67,17 @@ export default function MedicineList({ keyword }: Props) {
             {medicines.map((medicine) => (
                 <MedicineItem
                     key={medicine.id}
-                    medicine={medicine}
-                    onClick={handleItemClick}
+                    name={medicine.name}
+                    subText={medicine.company}
+                    onClick={() => handleItemClick(medicine.id)}
+                    rightSlot={
+                        <AddMedicineButton
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                handleAddClick(medicine);
+                            }}
+                        />
+                    }
                 />
             ))}
 
@@ -54,6 +96,16 @@ export default function MedicineList({ keyword }: Props) {
                 <MedicineDetail
                     medicineId={selectedId}
                     onClose={handleDetailClose}
+                />
+            )}
+
+            {isModalOpen && selectedMedicine && (
+                <MedicineFormModal
+                    mode="add"
+                    isOpen={isModalOpen}
+                    medicine={selectedMedicine}
+                    onClose={handleModalClose}
+                    onConfirm={handleConfirm}
                 />
             )}
         </div>
