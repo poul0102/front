@@ -5,7 +5,7 @@ import { useCallback, useState } from "react";
 import LoadMoreTrigger from "@/components/common/medicine/LoadMoreTrigger";
 import MedicineDetail from "../medicine/MedicineDetail";
 import MedicineActionMenu from "./MedicineActionMenu";
-import EditMedicineModal from "./EditMedicineModal";
+import MedicineFormModal from "@/components/common/medicine/MedicineFormModal";
 import DeleteMedicineModal from "./DeleteMedicineModal";
 
 type Props = {
@@ -126,7 +126,8 @@ export default function DrawerMedicineList({ keyword }: Props) {
             )}
 
             {isEditModalOpen && selectedMedicine && (
-                <EditMedicineModal
+                <MedicineFormModal
+                    mode="edit"
                     isOpen={isEditModalOpen}
                     medicine={selectedMedicine}
                     onClose={handleEditClose}

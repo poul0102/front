@@ -1,8 +1,11 @@
+"use client";
+
 import ModalLayout from "@/components/common/ModalLayout";
 import { Medicine } from "@/types/medicine";
 import { useEffect, useState } from "react";
 
 type Props = {
+    mode: "add" | "edit";
     isOpen: boolean;
     medicine: Medicine | null;
     onClose: () => void;
@@ -12,11 +15,11 @@ type Props = {
     }) => void;
 }
 
-export default function EditMedicineModal({ isOpen, medicine, onClose, onConfirm }: Props) {
+export default function MedicineFormModal({ mode, isOpen, medicine, onClose, onConfirm }: Props) {
     const [expirationDate, setExpirationDate] = useState("");
     const [quantity, setQuantity] = useState("1");
 
-    // TODO: 초기값은 DB에 저장된 값으로 세팅
+    // TODO: 초기값은 DB에 저장된 값으로 세팅 (edit 모드일 경우)
     useEffect(() => {
         if (isOpen && medicine) {
             setExpirationDate("");
@@ -28,10 +31,13 @@ export default function EditMedicineModal({ isOpen, medicine, onClose, onConfirm
 
     const isValid = expirationDate && Number(quantity) > 0;
 
+    const modalTitle = mode === "add" ? "약품 추가" : "약품 정보 수정";
+    const submitText = mode === "add" ? "추가" : "수정";
+
     return (
         <ModalLayout onClose={onClose}>
             <h2 className="text-lg font-semibold mb-4">
-                약품 정보 수정
+                {modalTitle}
             </h2>
 
             <p className="mb-6 font-medium">
@@ -75,7 +81,7 @@ export default function EditMedicineModal({ isOpen, medicine, onClose, onConfirm
                     disabled={!isValid}
                     className={`flex-1 py-2 rounded-lg text-white ${isValid ? "bg-blue-500" : "bg-gray-300"}`}
                 >
-                    수정
+                    {submitText}
                 </button>
             </div>
         </ModalLayout>

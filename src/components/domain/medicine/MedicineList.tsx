@@ -4,7 +4,7 @@ import LoadMoreTrigger from "../../common/medicine/LoadMoreTrigger";
 import { useCallback, useState } from "react";
 import MedicineDetail from "./MedicineDetail";
 import { Medicine } from "@/types/medicine";
-import AddMedicineModal from "./AddMedicineModal";
+import MedicineFormModal from "@/components/common/medicine/MedicineFormModal";
 import AddMedicineButton from "./AddMedicineButton";
 
 type Props = {
@@ -100,7 +100,8 @@ export default function MedicineList({ keyword }: Props) {
             )}
 
             {isModalOpen && selectedMedicine && (
-                <AddMedicineModal
+                <MedicineFormModal
+                    mode="add"
                     isOpen={isModalOpen}
                     medicine={selectedMedicine}
                     onClose={handleModalClose}
