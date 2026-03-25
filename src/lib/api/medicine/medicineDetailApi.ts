@@ -10,3 +10,11 @@ export const fetchMedicineDetail = async (id: number): Promise<MedicineDetailDto
 
     return res.data.data;
 }
+
+export const fetchMedicineDetailByItemSeq = async (itemSeq: string): Promise<MedicineDetailDto> => {
+    const res = await apiClient.get<ApiResponse<MedicineDetailDto>>(
+        `/api/medicines/item-seq/${itemSeq}`
+    );
+
+    return res.data.data;
+}

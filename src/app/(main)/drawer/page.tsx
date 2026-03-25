@@ -4,11 +4,14 @@ import ContentWrapper from "@/components/common/ContentWrapper";
 import SearchBar from "@/components/common/SearchBar";
 import DrawerAutoComplete from "@/components/domain/drawer/DrawerAutoComplete";
 import DrawerMedicineList from "@/components/domain/drawer/DrawerMedicineList";
+import { useDebounce } from "@/hooks/useDebounce";
 import { useCallback, useState } from "react";
 
 export default function DrawerPage() {
   const [keyword, setKeyword] = useState("");
   const [searchKeyword, setSearchKeyword] = useState("");
+
+  const debouncedKeyword = useDebounce(keyword, 300);
 
   const handleAction = useCallback((searchTerm: string) => {
     setSearchKeyword(searchTerm);
@@ -27,7 +30,7 @@ export default function DrawerPage() {
 
         {keyword && (
           <DrawerAutoComplete
-            keyword={keyword}
+            keyword={debouncedKeyword}
             onSelect={handleAction}
           />
         )}

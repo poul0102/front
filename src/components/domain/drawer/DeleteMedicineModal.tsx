@@ -1,9 +1,9 @@
 import ModalLayout from "@/components/common/ModalLayout";
-import { Medicine } from "@/types/medicine";
+import { DrawerMedicine } from "@/types/drawer";
 
 type Props = {
     isOpen: boolean;
-    medicine: Medicine | null;
+    medicine: DrawerMedicine | null;
     onClose: () => void;
     onConfirm: () => void;
 }

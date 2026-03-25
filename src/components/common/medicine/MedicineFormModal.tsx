@@ -1,13 +1,14 @@
 "use client";
 
 import ModalLayout from "@/components/common/ModalLayout";
+import { DrawerMedicine } from "@/types/drawer";
 import { Medicine } from "@/types/medicine";
 import { useEffect, useState } from "react";
 
 type Props = {
     mode: "add" | "edit";
     isOpen: boolean;
-    medicine: Medicine | null;
+    medicine: Medicine | DrawerMedicine | null;
     onClose: () => void;
     onConfirm: (data: {
         expirationDate: string;
@@ -19,12 +20,11 @@ export default function MedicineFormModal({ mode, isOpen, medicine, onClose, onC
     const [expirationDate, setExpirationDate] = useState("");
     const [quantity, setQuantity] = useState("1");
 
-    // TODO: 초기값은 DB에 저장된 값으로 세팅 (edit 모드일 경우)
     useEffect(() => {
         if (isOpen && medicine) {
-            if (mode === "edit") {
-                setExpirationDate("");
-                setQuantity("1");
+            if (mode === "edit" && "expirationDate" in medicine) {
+                setExpirationDate(medicine.expirationDate);
+                setQuantity(String(medicine.quantity));
             } else {
                 setExpirationDate("");
                 setQuantity("1");

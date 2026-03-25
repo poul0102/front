@@ -1,32 +1,34 @@
 import MedicineItem from "@/components/common/medicine/MedicineItem";
-import { useMedicineList } from "@/hooks/useMedicineList";
-import { Medicine } from "@/types/medicine";
 import { useCallback, useState } from "react";
 import LoadMoreTrigger from "@/components/common/medicine/LoadMoreTrigger";
-import MedicineDetail from "../medicine/MedicineDetail";
 import MedicineActionMenu from "./MedicineActionMenu";
 import MedicineFormModal from "@/components/common/medicine/MedicineFormModal";
 import DeleteMedicineModal from "./DeleteMedicineModal";
+import { DrawerMedicine } from "@/types/drawer";
+import { useUpdateDrawerMedicine } from "@/hooks/useUpdateDrawerMedicine";
+import { useDeleteDrawerMedicine } from "@/hooks/useDeleteDrawerMedicine";
+import { useDrawerMedicineList } from "@/hooks/useDrawerMedicineList";
+import MedicineDetailByItemSeq from "./MedicineDetailByItemSeq";
 
 type Props = {
     keyword?: string;
 }
 
 export default function DrawerMedicineList({ keyword }: Props) {
-    const [selectedId, setSelectedId] = useState<number | null>(null);
-    const [selectedMedicine, setSelectedMedicine] = useState<Medicine | null>(null);
+    const [selectedSeq, setSelectedSeq] = useState<string | null>(null);
+    const [selectedMedicine, setSelectedMedicine] = useState<DrawerMedicine | null>(null);
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
-    const handleItemClick = useCallback((id: number) => {
-        setSelectedId(id);
+    const handleItemClick = useCallback((seq: string) => {
+        setSelectedSeq(seq);
     }, []);
 
     const handleDetailClose = useCallback(() => {
-        setSelectedId(null);
+        setSelectedSeq(null);
     }, []);
 
-    const handleEditClick = useCallback((medicine: Medicine) => {
+    const handleEditClick = useCallback((medicine: DrawerMedicine) => {
         setSelectedMedicine(medicine);
         setIsEditModalOpen(true);
     }, []);
@@ -36,25 +38,22 @@ export default function DrawerMedicineList({ keyword }: Props) {
         setSelectedMedicine(null);
     }, []);
 
+    const { mutate: updateMedicine } = useUpdateDrawerMedicine();
     const handleEditConfirm = useCallback((data: {
         expirationDate: string;
         quantity: number;
     }) => {
         if (!selectedMedicine) return;
 
-        const payload = {
-            medicineId: selectedMedicine.id,
-            name: selectedMedicine.name,
-            ...data,
-        };
-
-        // TODO: API 호출 위치 (수정)
-        console.log("수정 데이터:", payload);
+        updateMedicine({
+            id: selectedMedicine.id,
+            data,
+        });
 
         handleEditClose();
-    }, [selectedMedicine, handleEditClose]);
+    }, [selectedMedicine, handleEditClose, updateMedicine]);
 
-    const handleDeleteClick = useCallback((medicine: Medicine) => {
+    const handleDeleteClick = useCallback((medicine: DrawerMedicine) => {
         setSelectedMedicine(medicine);
         setIsDeleteModalOpen(true);
     }, []);
@@ -64,22 +63,21 @@ export default function DrawerMedicineList({ keyword }: Props) {
         setSelectedMedicine(null);
     }, []);
 
+    const { mutate: deleteMedicine } = useDeleteDrawerMedicine();
     const handleDeleteConfirm = useCallback(() => {
         if (!selectedMedicine) return;
 
-        // TODO: API 호출 위치 (삭제)
-        console.log("삭제할 약품 ID:", selectedMedicine.id);
+        deleteMedicine(selectedMedicine.id);
 
         handleDeleteClose();
-    }, [selectedMedicine, handleDeleteClose]);
+    }, [selectedMedicine, handleDeleteClose, deleteMedicine]);
 
-    // TODO: 서랍용 hook(useDrawerList)으로 변경 필요
     const {
         data,
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
-    } = useMedicineList(keyword);
+    } = useDrawerMedicineList(keyword);
 
     const medicines = data?.pages.flatMap((page) => page.content) ?? [];
 
@@ -90,8 +88,8 @@ export default function DrawerMedicineList({ keyword }: Props) {
                 <MedicineItem
                     key={medicine.id}
                     name={medicine.name}
-                    subText={medicine.company}  // TODO: 유통기한으로 변경
-                    onClick={() => handleItemClick(medicine.id)}
+                    subText={`유통기한: ${medicine.expirationDate ? medicine.expirationDate : '정보 없음'} / 수량: ${medicine.quantity}개`}
+                    onClick={() => handleItemClick(medicine.seq)}
                     rightSlot={
                         <MedicineActionMenu
                             onEdit={(e) => {
@@ -118,9 +116,9 @@ export default function DrawerMedicineList({ keyword }: Props) {
                 </p>
             )}
 
-            {selectedId !== null && (
-                <MedicineDetail
-                    medicineId={selectedId}
+            {selectedSeq !== null && (
+                <MedicineDetailByItemSeq
+                    itemSeq={selectedSeq}
                     onClose={handleDetailClose}
                 />
             )}
