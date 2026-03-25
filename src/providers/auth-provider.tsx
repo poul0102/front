@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { login as loginApi } from "@/lib/api/auth/loginApi";
 import { logout as logoutApi } from "@/lib/api/auth/logoutApi";
 import { refreshToken } from "@/lib/api/auth/refreshApi";
+import { useQueryClient } from "@tanstack/react-query";
 
 type AuthContextType = {
     isAuthenticated: boolean;
@@ -16,6 +17,8 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+    const queryClient = useQueryClient();
+
     const [authState, setAuthState] = useState({
         isAuthenticated: false,
         isLoading: true,
@@ -50,8 +53,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const login = async (username: string, password: string) => {
         const res = await loginApi({ username, password });
-
         const { accessToken } = res.data;
+
+        queryClient.clear();
 
         setTokens(accessToken);
 
@@ -62,6 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         try {
             await logoutApi();
         } finally {
+            queryClient.clear();
             clearTokens();
             setAuthState({ isAuthenticated: false, isLoading: false });
         }
