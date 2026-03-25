@@ -7,6 +7,6 @@ export const useMedicineAutoComplete = (keyword: string) => {
         queryKey: ["medicine-autocomplete", keyword],
         queryFn: () => fetchMedicineAutoComplete(keyword),
         select: toAutoCompleteMedicineList,
-        enabled: keyword.length > 1,
+        enabled: keyword.length >= 2,
     });
 };

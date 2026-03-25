@@ -5,10 +5,13 @@ import MedicineList from "@/components/domain/medicine/MedicineList";
 import SearchBar from "@/components/common/SearchBar";
 import { useCallback, useState } from "react";
 import MedicineAutoComplete from "@/components/domain/medicine/MedicineAutoComplete";
+import { useDebounce } from "@/hooks/useDebounce";
 
 export default function MedicinePage() {
   const [keyword, setKeyword] = useState("");
   const [searchKeyword, setSearchKeyword] = useState("");
+
+  const debouncedKeyword = useDebounce(keyword, 300);
 
   const handleAction = useCallback((searchTerm: string) => {
     setSearchKeyword(searchTerm);
@@ -27,7 +30,7 @@ export default function MedicinePage() {
 
         {keyword && (
           <MedicineAutoComplete
-            keyword={keyword}
+            keyword={debouncedKeyword}
             onSelect={handleAction}
           />
         )}
