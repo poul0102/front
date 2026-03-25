@@ -88,7 +88,7 @@ export default function DrawerMedicineList({ keyword }: Props) {
                 <MedicineItem
                     key={medicine.id}
                     name={medicine.name}
-                    subText={`유통기한: ${medicine.expirationDate ? medicine.expirationDate.split('T')[0] : '정보 없음'} / 수량: ${medicine.quantity}개`}
+                    subText={`유통기한: ${medicine.expirationDate ? medicine.expirationDate : '정보 없음'} / 수량: ${medicine.quantity}개`}
                     onClick={() => handleItemClick(medicine.seq)}
                     rightSlot={
                         <MedicineActionMenu

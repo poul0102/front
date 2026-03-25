@@ -23,8 +23,8 @@ export default function MedicineFormModal({ mode, isOpen, medicine, onClose, onC
     useEffect(() => {
         if (isOpen && medicine) {
             if (mode === "edit" && "expirationDate" in medicine) {
-                setExpirationDate((medicine as DrawerMedicine).expirationDate.split("T")[0] || "");
-                setQuantity(String((medicine as DrawerMedicine).quantity) || "1");
+                setExpirationDate(medicine.expirationDate);
+                setQuantity(String(medicine.quantity));
             } else {
                 setExpirationDate("");
                 setQuantity("1");
