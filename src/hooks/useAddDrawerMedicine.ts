@@ -7,8 +7,46 @@ export function useAddDrawerMedicine() {
 
     return useMutation({
         mutationFn: (data: AddMedicineDto) => addDrawerMedicine(data),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["drawer-medicines"] });
+
+        onMutate: async (newMedicine) => {
+            await queryClient.cancelQueries({ queryKey: ["drawer-medicines"] });
+
+            const previousDate = queryClient.getQueriesData({ queryKey: ["drawer-medicines"] });
+
+            queryClient.setQueriesData({ queryKey: ["drawer-medicines"] }, (oldData: any) => {
+                if (!oldData) return oldData;
+
+                const optimisticItem = {
+                    id: Date.now(),
+                    name: newMedicine.itemSeq,
+                    expirationDate: newMedicine.expirationDate,
+                    quantity: newMedicine.quantity,
+                };
+
+                return {
+                    ...oldData,
+                    pages: oldData.pages.map((page: any, index: number) =>
+                        index === 0
+                            ? {
+                                ...page,
+                                content: [optimisticItem, ...page.content],
+                            }
+                            : page
+                    ),
+                };
+            });
+
+            return { previousDate };
         },
+
+        onError: (_err, _variables, context) => {
+            context?.previousDate.forEach(([Key, data]: any) => {
+                queryClient.setQueryData(Key, data);
+            });
+        },
+
+        onSettled: () => {
+            queryClient.invalidateQueries({ queryKey: ["drawer-medicines"] });
+        }
     });
 }
