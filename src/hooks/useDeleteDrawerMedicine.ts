@@ -1,7 +1,7 @@
 import { deleteDrawerMedicine } from "@/lib/api/drawer/drawerApi";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-export function useDeleteDrawerMedcine() {
+export function useDeleteDrawerMedicine() {
     const queryClient = useQueryClient();
 
     return useMutation({

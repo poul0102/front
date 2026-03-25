@@ -6,7 +6,7 @@ import MedicineFormModal from "@/components/common/medicine/MedicineFormModal";
 import DeleteMedicineModal from "./DeleteMedicineModal";
 import { DrawerMedicine } from "@/types/drawer";
 import { useUpdateDrawerMedicine } from "@/hooks/useUpdateDrawerMedicine";
-import { useDeleteDrawerMedcine } from "@/hooks/useDeleteDrawerMedicine";
+import { useDeleteDrawerMedicine } from "@/hooks/useDeleteDrawerMedicine";
 import { useDrawerMedicineList } from "@/hooks/useDrawerMedicineList";
 import MedicineDetailByItemSeq from "./MedicineDetailByItemSeq";
 
@@ -63,7 +63,7 @@ export default function DrawerMedicineList({ keyword }: Props) {
         setSelectedMedicine(null);
     }, []);
 
-    const { mutate: deleteMedicine } = useDeleteDrawerMedcine();
+    const { mutate: deleteMedicine } = useDeleteDrawerMedicine();
     const handleDeleteConfirm = useCallback(() => {
         if (!selectedMedicine) return;
 
