@@ -30,13 +30,12 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                 mapRef.current.setCenter(position);
             }
 
-            if (markerRef.current) {
-                markerRef.current.setMap(null);
+            if (!markerRef.current) {
+                markerRef.current = new kakao.maps.Marker({ position });
+                markerRef.current.setMap(mapRef.current);
+            } else {
+                markerRef.current.setPosition(position);
             }
-
-            markerRef.current = new kakao.maps.Marker({ position });
-
-            markerRef.current.setMap(mapRef.current);
         });
     }, [containerId, location, enabled]);
 }
