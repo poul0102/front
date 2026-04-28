@@ -1,29 +1,42 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-export function useKakaoMap(containerId: string) {
+type LatLng = {
+    lat: number;
+    lng: number;
+};
+
+export function useKakaoMap(containerId: string, location: LatLng | null) {
+    const mapRef = useRef<any>(null);
+    const markerRef = useRef<any>(null);
+
     useEffect(() => {
-        const loadMap = () => {
-            const { kakao } = window as any;
+        if (!location) return;
 
-            if (!kakao || !kakao.maps) return;
+        const { kakao } = window as any;
+        if (!kakao || !kakao.maps) return;
 
-            kakao.maps.load(() => {
-                const container = document.getElementById(containerId);
+        kakao.maps.load(() => {
+            const container = document.getElementById(containerId);
+            if (!container) return;
 
-                if (!container) return;
+            const position = new kakao.maps.LatLng(location.lat, location.lng);
 
-                const options = {
-                    // TODO: 사용자의 현재 위치로 변경
-                    center: new kakao.maps.LatLng(37.5665, 126.9780),
+            if (!mapRef.current) {
+                mapRef.current = new kakao.maps.Map(container, {
+                    center: position,
                     level: 3,
-                };
+                });
+            } else {
+                mapRef.current.setCenter(position);
+            }
 
-                new kakao.maps.Map(container, options);
-            });
-        };
+            if (markerRef.current) {
+                markerRef.current.setMap(null);
+            }
 
-        if ((window as any).kakao?.maps) {
-            loadMap();
-        }
-    }, [containerId]);
+            markerRef.current = new kakao.maps.Marker({ position });
+
+            markerRef.current.setMap(mapRef.current);
+        });
+    }, [containerId, location]);
 }
