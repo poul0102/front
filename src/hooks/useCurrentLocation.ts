@@ -50,5 +50,5 @@ export function useCurrentLocation() {
         );
     }, []);
 
-    return location;
+    return { location, status };
 }

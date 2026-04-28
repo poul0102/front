@@ -5,12 +5,12 @@ type LatLng = {
     lng: number;
 };
 
-export function useKakaoMap(containerId: string, location: LatLng | null) {
+export function useKakaoMap(containerId: string, location: LatLng | null, enabled: boolean) {
     const mapRef = useRef<any>(null);
     const markerRef = useRef<any>(null);
 
     useEffect(() => {
-        if (!location) return;
+        if (!enabled || !location) return;
 
         const { kakao } = window as any;
         if (!kakao || !kakao.maps) return;
@@ -38,5 +38,5 @@ export function useKakaoMap(containerId: string, location: LatLng | null) {
 
             markerRef.current.setMap(mapRef.current);
         });
-    }, [containerId, location]);
+    }, [containerId, location, enabled]);
 }

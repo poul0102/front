@@ -6,9 +6,9 @@ import { getKakaoMapSdkUrl } from "@/lib/kakao";
 import Script from "next/script";
 
 export default function KakaoMap() {
-    const location = useCurrentLocation();
+    const { location, status } = useCurrentLocation();
 
-    useKakaoMap("map", location);
+    useKakaoMap("map", location, status !== "loading");
 
     return (
         <>
