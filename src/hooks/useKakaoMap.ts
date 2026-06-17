@@ -1,5 +1,5 @@
 import { PharmacyLocation } from "@/types/pharmacy";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./useKakaoMap.module.css";
 
 type LatLng = {
@@ -38,6 +38,20 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
         onBoundsChangeRef.current = onBoundsChange;
     }, [onBoundsChange]);
 
+    const triggerBoundsChange = useCallback(() => {
+        if (mapRef.current && onBoundsChangeRef.current) {
+            const bounds = mapRef.current.getBounds();
+            const sw = bounds.getSouthWest();
+            const ne = bounds.getNorthEast();
+            onBoundsChangeRef.current({
+                southLat: sw.getLat(),
+                northLat: ne.getLat(),
+                westLng: sw.getLng(),
+                eastLng: ne.getLng(),
+            });
+        }
+    }, []);
+
     useEffect(() => {
         if (!enabled || !location) return;
 
@@ -55,20 +69,6 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                     center: position,
                     level: 3,
                 });
-
-                const triggerBoundsChange = () => {
-                    if (onBoundsChangeRef.current) {
-                        const bounds = mapRef.current.getBounds();
-                        const sw = bounds.getSouthWest();
-                        const ne = bounds.getNorthEast();
-                        onBoundsChangeRef.current({
-                            southLat: sw.getLat(),
-                            northLat: ne.getLat(),
-                            westLng: sw.getLng(),
-                            eastLng: ne.getLng(),
-                        });
-                    }
-                };
 
                 kakao.maps.event.addListener(mapRef.current, "idle", triggerBoundsChange);
                 kakao.maps.event.addListener(mapRef.current, "click", closeActiveOverlay);
@@ -165,6 +165,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
             const { kakao } = window as any;
             if (!mapRef.current || !kakao || !kakao.maps) return;
 
+            kakao.maps.event.removeListener(mapRef.current, "idle", triggerBoundsChange);
             kakao.maps.event.removeListener(mapRef.current, "click", closeActiveOverlay);
             kakao.maps.event.removeListener(mapRef.current, "dragstart", closeActiveOverlay);
             kakao.maps.event.removeListener(mapRef.current, "zoom_start", closeActiveOverlay);
