@@ -10,6 +10,6 @@ export function toPharmacyLocation(dto: PharmacyLocationDto): PharmacyLocation {
     };
 }
 
-export function toPharmacyLocationList(dtoList: PharmacyLocationDto[]): PharmacyLocation[] {
-    return dtoList.map(toPharmacyLocation);
+export function toPharmacyLocationList(dtoList?: PharmacyLocationDto[] | null): PharmacyLocation[] {
+    return dtoList?.map(toPharmacyLocation) ?? [];
 }
