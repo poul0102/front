@@ -1,0 +1,13 @@
+export interface PharmacyLocationDto {
+    id: number;
+    name: string;
+    x: number;  // 경도 (lng)
+    y: number;  // 위도 (lat)
+}
+
+export interface PharmacyLocationRequestDto {
+    southLat: number;
+    northLat: number;
+    westLng: number;
+    eastLng: number;
+}

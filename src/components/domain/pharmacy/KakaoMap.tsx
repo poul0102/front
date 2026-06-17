@@ -1,14 +1,20 @@
 "use client";
 
+import { PharmacyLocationRequestDto } from "@/dto/pharmacy.dto";
 import { useCurrentLocation } from "@/hooks/useCurrentLocation";
 import { useKakaoMap } from "@/hooks/useKakaoMap";
+import { usePharmacyLocations } from "@/hooks/usePharmacyLocations";
 import { getKakaoMapSdkUrl } from "@/lib/kakao";
+import { PharmacyLocation } from "@/types/pharmacy";
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+
+const EMPTY_PHARMACIES: PharmacyLocation[] = [];
 
 export default function KakaoMap() {
     const [isLoaded, setIsLoaded] = useState(false);
     const { location, status } = useCurrentLocation();
+    const [bounds, setBounds] = useState<PharmacyLocationRequestDto | null>(null);
 
     useEffect(() => {
         const { kakao } = window as any;
@@ -16,7 +22,10 @@ export default function KakaoMap() {
         if (kakao && kakao.maps) { setIsLoaded(true) };
     }, []);
 
-    useKakaoMap("map", location, status !== "loading" && isLoaded);
+    const { data: pharmacies = EMPTY_PHARMACIES } = usePharmacyLocations(bounds, !!bounds);
+    const handleBoundsChange = useCallback((newBounds: PharmacyLocationRequestDto) => { setBounds(newBounds); }, []);
+
+    useKakaoMap("map", location, status !== "loading" && isLoaded, pharmacies, handleBoundsChange);
 
     return (
         <>
