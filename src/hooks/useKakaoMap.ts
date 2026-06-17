@@ -1,3 +1,4 @@
+import KakaoMap from "@/components/domain/pharmacy/KakaoMap";
 import { PharmacyLocation } from "@/types/pharmacy";
 import { useEffect, useRef, useState } from "react";
 
@@ -185,22 +186,13 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
             pharmacyMarkersRef.current.set(pharmacy.id, { marker, clickHandler });
         });
 
-        return () => { closeActiveOverlay(); };
-    }, [pharmacies, isMapReady]);
-
-    useEffect(() => {
         return () => {
-            const { kakao } = window as any;
-
-            if (kakao?.maps) {
-                pharmacyMarkersRef.current.forEach((value) => {
-                    kakao.maps.event.removeListener(value.marker, "click", value.clickHandler);
-                    value.marker.setMap(null);
-                });
-            }
-
+            pharmacyMarkersRef.current.forEach((value) => {
+                kakao.maps.event.removeListener(value.marker, "click", value.clickHandler);
+                value.marker.setMap(null);
+            });
             pharmacyMarkersRef.current.clear();
             closeActiveOverlay();
         };
-    }, []);
+    }, [pharmacies, isMapReady]);
 }
