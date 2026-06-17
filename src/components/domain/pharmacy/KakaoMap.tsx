@@ -5,8 +5,11 @@ import { useCurrentLocation } from "@/hooks/useCurrentLocation";
 import { useKakaoMap } from "@/hooks/useKakaoMap";
 import { usePharmacyLocations } from "@/hooks/usePharmacyLocations";
 import { getKakaoMapSdkUrl } from "@/lib/kakao";
+import { PharmacyLocation } from "@/types/pharmacy";
 import Script from "next/script";
 import { useEffect, useState } from "react";
+
+const EMPTY_PHARMACIES: PharmacyLocation[] = [];
 
 export default function KakaoMap() {
     const [isLoaded, setIsLoaded] = useState(false);
@@ -25,7 +28,7 @@ export default function KakaoMap() {
     }, []);
 
     const isBoundsValid = bounds.southLat !== 0 && bounds.northLat !== 0 && bounds.westLng !== 0 && bounds.eastLng !== 0;
-    const { data: pharmacies = [] } = usePharmacyLocations(bounds, isBoundsValid);
+    const { data: pharmacies = EMPTY_PHARMACIES } = usePharmacyLocations(bounds, isBoundsValid);
     const handleBoundsChange = (newBounds: PharmacyLocationRequestDto) => { setBounds(newBounds); };
 
     useKakaoMap("map", location, status !== "loading" && isLoaded, pharmacies, handleBoundsChange);
