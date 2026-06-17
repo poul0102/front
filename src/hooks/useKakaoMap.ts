@@ -1,6 +1,6 @@
-import KakaoMap from "@/components/domain/pharmacy/KakaoMap";
 import { PharmacyLocation } from "@/types/pharmacy";
 import { useEffect, useRef, useState } from "react";
+import "./useKakaoMap.css";
 
 type LatLng = {
     lat: number;
@@ -129,42 +129,15 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                 closeActiveOverlay();
 
                 const popupContent = document.createElement("div");
-                popupContent.style.cssText = `
-                    position: relative;
-                    margin-bottom: 60px;
-                    padding: 10px 16px;
-                    background-color: #ffffff;
-                    border-radius: 12px;
-                    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-                    border: 1px solid #e5e7eb;
-                    min-width: 120px;
-                    text-align: center;
-                `;
+                popupContent.className = "pharmacy-popup";
 
                 const title = document.createElement("h4");
-                title.style.cssText = `
-                    margin: 0;
-                    font-size: 13px;
-                    font-weight: 600;
-                    color: #1f2937;
-                    font-family: 'Inter', sans-serif;
-                    white-space: nowrap;
-                `;
+                title.className = "pharmacy-popup-title";
                 title.innerText = pharmacy.name;
                 popupContent.appendChild(title);
 
                 const arrow = document.createElement("div");
-                arrow.style.cssText = `
-                    position: absolute;
-                    bottom: -6px;
-                    left: 50%;
-                    transform: translateX(-50%) rotate(45deg);
-                    width: 10px;
-                    height: 10px;
-                    background-color: #ffffff;
-                    border-right: 1px solid #e5e7eb;
-                    border-bottom: 1px solid #e5e7eb;
-                `;
+                arrow.className = "pharmacy-popup-arrow";
                 popupContent.appendChild(arrow);
 
                 popupContent.onclick = (event) => {
