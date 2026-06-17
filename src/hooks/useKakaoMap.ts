@@ -159,7 +159,23 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
             pharmacyMarkersRef.current.set(pharmacy.id, { marker, clickHandler });
         });
 
+        return () => { closeActiveOverlay(); };
+    }, [pharmacies, isMapReady]);
+
+    useEffect(() => {
         return () => {
+            const { kakao } = window as any;
+            if (!mapRef.current || !kakao || !kakao.maps) return;
+
+            kakao.maps.event.removeListener(mapRef.current, "click", closeActiveOverlay);
+            kakao.maps.event.removeListener(mapRef.current, "dragstart", closeActiveOverlay);
+            kakao.maps.event.removeListener(mapRef.current, "zoom_start", closeActiveOverlay);
+
+            if (markerRef.current) {
+                markerRef.current.setMap(null);
+                markerRef.current = null;
+            }
+
             pharmacyMarkersRef.current.forEach((value) => {
                 kakao.maps.event.removeListener(value.marker, "click", value.clickHandler);
                 value.marker.setMap(null);
@@ -167,5 +183,5 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
             pharmacyMarkersRef.current.clear();
             closeActiveOverlay();
         };
-    }, [pharmacies, isMapReady]);
+    }, []);
 }
