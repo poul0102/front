@@ -13,10 +13,15 @@ type Bounds = {
     eastLng: number;
 };
 
+type PharmacyMarkerInfo = {
+    marker: any;
+    clickHandler: () => void;
+}
+
 export function useKakaoMap(containerId: string, location: LatLng | null, enabled: boolean, pharmacies: PharmacyLocation[] = [], onBoundsChange?: (bounds: Bounds) => void) {
     const mapRef = useRef<any>(null);
     const markerRef = useRef<any>(null);
-    const pharmacyMarkersRef = useRef<any[]>([]);
+    const pharmacyMarkersRef = useRef<Map<number, PharmacyMarkerInfo>>(new Map());
     const infoOverlayRef = useRef<any>(null);
     const [isMapReady, setIsMapReady] = useState(false);
 
@@ -86,17 +91,17 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
 
     useEffect(() => {
         const { kakao } = window as any;
-        if (!mapRef.current || !kakao || !kakao.maps) return;
+        if (!mapRef.current || !kakao || !kakao.maps || !isMapReady) return;
 
-        pharmacyMarkersRef.current.forEach((marker) => {
-            if ((marker as any)._clickHandler) {
-                kakao.maps.event.removeListener(marker, "click", (marker as any)._clickHandler);
+        const currentPharmacyIds = new Set(pharmacies.map((pharmacy) => pharmacy.id));
+
+        pharmacyMarkersRef.current.forEach((value, id) => {
+            if (!currentPharmacyIds.has(id)) {
+                kakao.maps.event.removeListener(value.marker, "click", value.clickHandler);
+                value.marker.setMap(null);
+                pharmacyMarkersRef.current.delete(id);
             }
-            marker.setMap(null);
         });
-        pharmacyMarkersRef.current = [];
-
-        closeActiveOverlay();
 
         const pharmacyMarkerImage = new kakao.maps.MarkerImage(
             "/pharmacy-marker.png",
@@ -106,7 +111,9 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
             }
         );
 
-        pharmacyMarkersRef.current = pharmacies.map((pharmacy) => {
+        pharmacies.forEach((pharmacy) => {
+            if (pharmacyMarkersRef.current.has(pharmacy.id)) return;
+
             const position = new kakao.maps.LatLng(pharmacy.lat, pharmacy.lng);
 
             const marker = new kakao.maps.Marker({
@@ -117,7 +124,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
 
             marker.setMap(mapRef.current);
 
-            const clickHandler = (e: any) => {
+            const clickHandler = () => {
                 closeActiveOverlay();
 
                 const popupContent = document.createElement("div");
@@ -175,19 +182,25 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
             };
 
             kakao.maps.event.addListener(marker, "click", clickHandler);
-            (marker as any)._clickHandler = clickHandler;
-
-            return marker;
+            pharmacyMarkersRef.current.set(pharmacy.id, { marker, clickHandler });
         });
 
+        return () => { closeActiveOverlay(); };
+    }, [pharmacies, isMapReady]);
+
+    useEffect(() => {
         return () => {
-            pharmacyMarkersRef.current.forEach((marker) => {
-                if ((marker as any)._clickHandler) {
-                    kakao.maps.event.removeListener(marker, "click", (marker as any)._clickHandler);
-                }
-                marker.setMap(null);
-            });
+            const { kakao } = window as any;
+
+            if (kakao?.maps) {
+                pharmacyMarkersRef.current.forEach((value) => {
+                    kakao.maps.event.removeListener(value.marker, "click", value.clickHandler);
+                    value.marker.setMap(null);
+                });
+            }
+
+            pharmacyMarkersRef.current.clear();
             closeActiveOverlay();
         };
-    }, [pharmacies, isMapReady]);
+    }, []);
 }
