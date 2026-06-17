@@ -98,16 +98,16 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
 
         closeActiveOverlay();
 
+        const pharmacyMarkerImage = new kakao.maps.MarkerImage(
+            "/pharmacy-marker.png",
+            new kakao.maps.Size(40, 60),
+            {
+                offset: new kakao.maps.Point(20, 60),
+            }
+        );
+
         pharmacyMarkersRef.current = pharmacies.map((pharmacy) => {
             const position = new kakao.maps.LatLng(pharmacy.lat, pharmacy.lng);
-
-            const pharmacyMarkerImage = new kakao.maps.MarkerImage(
-                "/pharmacy-marker.png",
-                new kakao.maps.Size(40, 60),
-                {
-                    offset: new kakao.maps.Point(20, 60),
-                }
-            );
 
             const marker = new kakao.maps.Marker({
                 position,
