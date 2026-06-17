@@ -14,12 +14,7 @@ const EMPTY_PHARMACIES: PharmacyLocation[] = [];
 export default function KakaoMap() {
     const [isLoaded, setIsLoaded] = useState(false);
     const { location, status } = useCurrentLocation();
-    const [bounds, setBounds] = useState<PharmacyLocationRequestDto>({
-        southLat: 0,
-        northLat: 0,
-        westLng: 0,
-        eastLng: 0,
-    });
+    const [bounds, setBounds] = useState<PharmacyLocationRequestDto | null>(null);
 
     useEffect(() => {
         const { kakao } = window as any;
@@ -27,8 +22,7 @@ export default function KakaoMap() {
         if (kakao && kakao.maps) { setIsLoaded(true) };
     }, []);
 
-    const isBoundsValid = bounds.southLat !== 0 && bounds.northLat !== 0 && bounds.westLng !== 0 && bounds.eastLng !== 0;
-    const { data: pharmacies = EMPTY_PHARMACIES } = usePharmacyLocations(bounds, isBoundsValid);
+    const { data: pharmacies = EMPTY_PHARMACIES } = usePharmacyLocations(bounds, !!bounds);
     const handleBoundsChange = (newBounds: PharmacyLocationRequestDto) => { setBounds(newBounds); };
 
     useKakaoMap("map", location, status !== "loading" && isLoaded, pharmacies, handleBoundsChange);
