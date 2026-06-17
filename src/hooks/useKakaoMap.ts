@@ -157,7 +157,6 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
             pharmacyMarkersRef.current.set(pharmacy.id, { marker, clickHandler });
         });
 
-        return () => { closeActiveOverlay(); };
     }, [pharmacies, isMapReady]);
 
     useEffect(() => {
