@@ -1,6 +1,6 @@
 import { PharmacyLocation } from "@/types/pharmacy";
 import { useEffect, useRef, useState } from "react";
-import "./useKakaoMap.css";
+import styles from "./useKakaoMap.module.css";
 
 type LatLng = {
     lat: number;
@@ -129,15 +129,15 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                 closeActiveOverlay();
 
                 const popupContent = document.createElement("div");
-                popupContent.className = "pharmacy-popup";
+                popupContent.className = styles.pharmacyPopup;
 
                 const title = document.createElement("h4");
-                title.className = "pharmacy-popup-title";
+                title.className = styles.pharmacyPopupTitle;
                 title.innerText = pharmacy.name;
                 popupContent.appendChild(title);
 
                 const arrow = document.createElement("div");
-                arrow.className = "pharmacy-popup-arrow";
+                arrow.className = styles.pharmacyPopupArrow;
                 popupContent.appendChild(arrow);
 
                 popupContent.onclick = (event) => {

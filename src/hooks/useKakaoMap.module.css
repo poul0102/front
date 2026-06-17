@@ -1,4 +1,4 @@
-.pharmacy-popup {
+.pharmacyPopup {
   position: relative;
   margin-bottom: 60px;
   padding: 10px 16px;
@@ -11,7 +11,7 @@
   text-align: center;
 }
 
-.pharmacy-popup-title {
+.pharmacyPopupTitle {
   margin: 0;
   font-size: 13px;
   font-weight: 600;
@@ -20,7 +20,7 @@
   white-space: nowrap;
 }
 
-.pharmacy-popup-arrow {
+.pharmacyPopupArrow {
   position: absolute;
   bottom: -6px;
   left: 50%;
