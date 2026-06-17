@@ -1,5 +1,5 @@
 import { PharmacyLocation } from "@/types/pharmacy";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type LatLng = {
     lat: number;
@@ -18,6 +18,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
     const markerRef = useRef<any>(null);
     const pharmacyMarkersRef = useRef<any[]>([]);
     const infoOverlayRef = useRef<any>(null);
+    const [isMapReady, setIsMapReady] = useState(false);
 
     const closeActiveOverlay = () => {
         if (infoOverlayRef.current) {
@@ -69,6 +70,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                 kakao.maps.event.addListener(mapRef.current, "zoom_start", closeActiveOverlay);
 
                 triggerBoundsChange();
+                setIsMapReady(true);
             } else {
                 mapRef.current.setCenter(position);
             }
@@ -174,5 +176,5 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
             pharmacyMarkersRef.current.forEach((marker) => marker.setMap(null));
             closeActiveOverlay();
         };
-    }, [pharmacies]);
+    }, [pharmacies, isMapReady]);
 }
