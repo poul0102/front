@@ -88,7 +88,12 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
         const { kakao } = window as any;
         if (!mapRef.current || !kakao || !kakao.maps) return;
 
-        pharmacyMarkersRef.current.forEach((marker) => marker.setMap(null));
+        pharmacyMarkersRef.current.forEach((marker) => {
+            if ((marker as any)._clickHandler) {
+                kakao.maps.event.removeListener(marker, "click", (marker as any)._clickHandler);
+            }
+            marker.setMap(null);
+        });
         pharmacyMarkersRef.current = [];
 
         closeActiveOverlay();
@@ -112,7 +117,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
 
             marker.setMap(mapRef.current);
 
-            kakao.maps.event.addListener(marker, "click", (e: any) => {
+            const clickHandler = (e: any) => {
                 closeActiveOverlay();
 
                 const popupContent = document.createElement("div");
@@ -167,13 +172,21 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
 
                 customOverlay.setMap(mapRef.current);
                 infoOverlayRef.current = customOverlay;
-            });
+            };
+
+            kakao.maps.event.addListener(marker, "click", clickHandler);
+            (marker as any)._clickHandler = clickHandler;
 
             return marker;
         });
 
         return () => {
-            pharmacyMarkersRef.current.forEach((marker) => marker.setMap(null));
+            pharmacyMarkersRef.current.forEach((marker) => {
+                if ((marker as any)._clickHandler) {
+                    kakao.maps.event.removeListener(marker, "click", (marker as any)._clickHandler);
+                }
+                marker.setMap(null);
+            });
             closeActiveOverlay();
         };
     }, [pharmacies, isMapReady]);
