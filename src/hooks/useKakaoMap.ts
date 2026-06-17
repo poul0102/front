@@ -77,8 +77,6 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
 
                 triggerBoundsChange();
                 setIsMapReady(true);
-            } else {
-                mapRef.current.setCenter(position);
             }
 
             if (!markerRef.current) {
