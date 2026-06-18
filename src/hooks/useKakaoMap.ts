@@ -136,7 +136,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                 popupContent.appendChild(title);
 
                 const info = document.createElement("div");
-                info.className = styles.pharmacyPopInfo;
+                info.className = styles.pharmacyPopupInfo;
 
                 const loading = document.createElement("p");
                 loading.className = styles.pharmacyPopupLoading;
