@@ -178,10 +178,12 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                         address.innerText = detail.address;
                         info.appendChild(address);
 
-                        const phone = document.createElement("p");
-                        phone.className = styles.pharmacyPopupPhone;
-                        phone.innerText = detail.phoneNumber;
-                        info.appendChild(phone);
+                        if (detail.phoneNumber) {
+                            const phone = document.createElement("p");
+                            phone.className = styles.pharmacyPopupPhone;
+                            phone.innerText = detail.phoneNumber;
+                            info.appendChild(phone);
+                        }
 
                         customOverlay.setMap(null);
                         customOverlay.setMap(mapRef.current);
