@@ -2,6 +2,7 @@ import { PharmacyLocation } from "@/types/pharmacy";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./useKakaoMap.module.css";
 import { fetchPharmacyDetail } from "@/lib/api/pharmacy/pharmacyDetailApi";
+import { useQueryClient } from "@tanstack/react-query";
 
 type LatLng = {
     lat: number;
@@ -26,6 +27,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
     const pharmacyMarkersRef = useRef<Map<number, PharmacyMarkerInfo>>(new Map());
     const infoOverlayRef = useRef<any>(null);
     const [isMapReady, setIsMapReady] = useState(false);
+    const queryClient = useQueryClient();
 
     const closeActiveOverlay = () => {
         if (infoOverlayRef.current) {
@@ -162,7 +164,10 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                 customOverlay.setMap(mapRef.current);
                 infoOverlayRef.current = customOverlay;
 
-                fetchPharmacyDetail(pharmacy.id)
+                queryClient.fetchQuery({
+                    queryKey: ["pharmacy-detail", pharmacy.id],
+                    queryFn: () => fetchPharmacyDetail(pharmacy.id),
+                })
                     .then((detail) => {
                         if (infoOverlayRef.current !== customOverlay) return;
 
