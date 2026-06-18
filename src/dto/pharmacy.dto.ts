@@ -11,3 +11,10 @@ export interface PharmacyLocationRequestDto {
     westLng: number;
     eastLng: number;
 }
+
+export interface PharmacyDetailDto {
+    id: number;
+    name: string;
+    address: string;
+    phoneNumber: string;
+}

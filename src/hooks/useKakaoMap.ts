@@ -1,6 +1,7 @@
 import { PharmacyLocation } from "@/types/pharmacy";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./useKakaoMap.module.css";
+import { fetchPharmacyDetail } from "@/lib/api/pharmacy/pharmacyDetailApi";
 
 type LatLng = {
     lat: number;
@@ -134,6 +135,15 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                 title.innerText = pharmacy.name;
                 popupContent.appendChild(title);
 
+                const info = document.createElement("div");
+                info.className = styles.pharmacyPopInfo;
+
+                const loading = document.createElement("p");
+                loading.className = styles.pharmacyPopupLoading;
+                loading.innerText = "불러오는 중...";
+                info.appendChild(loading);
+                popupContent.appendChild(info);
+
                 const arrow = document.createElement("div");
                 arrow.className = styles.pharmacyPopupArrow;
                 popupContent.appendChild(arrow);
@@ -151,6 +161,30 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
 
                 customOverlay.setMap(mapRef.current);
                 infoOverlayRef.current = customOverlay;
+
+                fetchPharmacyDetail(pharmacy.id)
+                    .then((detail) => {
+                        if (infoOverlayRef.current !== customOverlay) return;
+
+                        info.innerHTML = "";
+
+                        const address = document.createElement("p");
+                        address.className = styles.pharmacyPopupAddress;
+                        address.innerText = detail.address;
+                        info.appendChild(address);
+
+                        const phone = document.createElement("p");
+                        phone.className = styles.pharmacyPopupPhone;
+                        phone.innerText = detail.phoneNumber;
+                        info.appendChild(phone);
+
+                        customOverlay.setMap(null);
+                        customOverlay.setMap(mapRef.current);
+                    })
+                    .catch(() => {
+                        if (infoOverlayRef.current !== customOverlay) return;
+                        loading.innerText = "정보를 불러올 수 없습니다.";
+                    });
             };
 
             kakao.maps.event.addListener(marker, "click", clickHandler);

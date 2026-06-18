@@ -7,8 +7,7 @@
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
     0 4px 6px -2px rgba(0, 0, 0, 0.05);
   border: 1px solid #e5e7eb;
-  min-width: 120px;
-  text-align: center;
+  text-align: left;
 }
 
 .pharmacyPopupTitle {
@@ -18,6 +17,39 @@
   color: #1f2937;
   font-family: "Inter", sans-serif;
   white-space: nowrap;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pharmacyPopupInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pharmacyPopupAddress {
+  margin: 0;
+  font-size: 11px;
+  color: #4b5563;
+  font-family: "Inter", sans-serif;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.pharmacyPopupPhone {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  font-family: "Inter", sans-serif;
+}
+
+.pharmacyPopupLoading {
+  margin: 0;
+  font-size: 11px;
+  color: #9ca3af;
+  font-family: "Inter", sans-serif;
 }
 
 .pharmacyPopupArrow {
