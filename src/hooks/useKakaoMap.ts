@@ -164,7 +164,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                 customOverlay.setMap(mapRef.current);
                 infoOverlayRef.current = customOverlay;
 
-                queryClient.fetchQuery({
+                queryClient.ensureQueryData({
                     queryKey: ["pharmacy-detail", pharmacy.id],
                     queryFn: () => fetchPharmacyDetail(pharmacy.id),
                 })
