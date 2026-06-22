@@ -203,7 +203,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
     }, [pharmacies, isMapReady]);
 
     useEffect(() => {
-        if (!targetPharmacyId || !targetPharmacyTs || !mapRef.current) return;
+        if (targetPharmacyId === undefined || targetPharmacyId === null || !targetPharmacyTs || !mapRef.current) return;
         if (lastProcessedTs.current === targetPharmacyTs) return;
 
         let active = true;
