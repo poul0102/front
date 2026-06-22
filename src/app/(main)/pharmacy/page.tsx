@@ -4,6 +4,7 @@ import SearchBar from "@/components/common/SearchBar";
 import KakaoMap from "@/components/domain/pharmacy/KakaoMap";
 import PharmacyAutoComplete from "@/components/domain/pharmacy/PharmacyAutoComplete";
 import { useDebounce } from "@/hooks/useDebounce";
+import { fetchPharmacyAutoComplete } from "@/lib/api/pharmacy/pharmacyAutoCompleteApi";
 import { useCallback, useState } from "react";
 
 export default function PharmacyPage() {
@@ -12,10 +13,20 @@ export default function PharmacyPage() {
 
   const debouncedKeyword = useDebounce(keyword, 300);
 
-  const handleAction = useCallback((searchTerm: string, id?: number | string) => {
+  const handleAction = useCallback(async (searchTerm: string, id?: number | string) => {
     if (id !== undefined) {
       setKeyword("");
       setTargetPharmacy({ id: Number(id), ts: Date.now() });
+    } else if (searchTerm.trim().length >= 2) {
+      try {
+        const results = await fetchPharmacyAutoComplete(searchTerm);
+        if (results && results.length > 0) {
+          setKeyword("");
+          setTargetPharmacy({ id: results[0].id, ts: Date.now() });
+        }
+      } catch (error) {
+        console.error("Failed to search pharmacy:", error);
+      }
     }
   }, []);
 
