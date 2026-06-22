@@ -224,6 +224,8 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                     const position = new kakao.maps.LatLng(detail.lat, detail.lng);
                     mapRef.current.setCenter(position);
                     lastMovedTs.current = targetPharmacyTs;
+                }).catch((error) => {
+                    console.error("Failed to fetch pharmacy detail:", error);
                 });
             }
         }
