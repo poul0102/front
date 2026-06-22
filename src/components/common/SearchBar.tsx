@@ -4,9 +4,10 @@ type Props = {
     keyword: string;
     setKeyword: (value: string) => void;
     onSearch: () => void;
+    placeholder?: string;
 };
 
-export default function SearchBar({ keyword, setKeyword, onSearch }: Props) {
+export default function SearchBar({ keyword, setKeyword, onSearch, placeholder }: Props) {
     return (
         <div className="flex items-center h-14 px-4 rounded-2xl bg-white border border-gray-200 focus-within:border-blue-500">
 
@@ -21,8 +22,8 @@ export default function SearchBar({ keyword, setKeyword, onSearch }: Props) {
                         onSearch();
                     }
                 }}
-                placeholder="약품명을 입력하세요. (두 글자 이상)"
-                aria-label="약품명 검색"
+                placeholder={placeholder ?? "약품명을 입력하세요. (두 글자 이상)"}
+                aria-label="검색"
                 className="flex-1 outline-none text-sm"
             />
         </div>
