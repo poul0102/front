@@ -29,6 +29,7 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
     const [isMapReady, setIsMapReady] = useState(false);
     const queryClient = useQueryClient();
     const lastProcessedTs = useRef<number | undefined>(undefined);
+    const lastMovedTs = useRef<number | undefined>(undefined);
 
     const closeActiveOverlay = () => {
         if (infoOverlayRef.current) {
@@ -212,16 +213,19 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
             info.clickHandler();
             lastProcessedTs.current = targetPharmacyTs;
         } else {
-            queryClient.ensureQueryData({
-                queryKey: ["pharmacy-detail", targetPharmacyId],
-                queryFn: () => fetchPharmacyDetail(targetPharmacyId),
-            }).then((detail) => {
-                const { kakao } = window as any;
-                if (!kakao || !kakao.maps || !mapRef.current) return;
+            if (lastMovedTs.current !== targetPharmacyTs) {
+                queryClient.ensureQueryData({
+                    queryKey: ["pharmacy-detail", targetPharmacyId],
+                    queryFn: () => fetchPharmacyDetail(targetPharmacyId),
+                }).then((detail) => {
+                    const { kakao } = window as any;
+                    if (!kakao || !kakao.maps || !mapRef.current) return;
 
-                const position = new kakao.maps.LatLng(detail.lat, detail.lng);
-                mapRef.current.setCenter(position);
-            });
+                    const position = new kakao.maps.LatLng(detail.lat, detail.lng);
+                    mapRef.current.setCenter(position);
+                    lastMovedTs.current = targetPharmacyTs;
+                });
+            }
         }
     }, [targetPharmacyId, targetPharmacyTs, pharmacies, isMapReady, queryClient]);
 
