@@ -10,7 +10,7 @@ export default function MedicineAutoComplete({ keyword, onSelect }: Props) {
 
     const { data, isLoading } = useMedicineAutoComplete(keyword);
 
-    if (!keyword) return null;
+    if (keyword.length < 2) return null;
 
     return (
         <AutoCompleteList

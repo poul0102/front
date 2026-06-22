@@ -9,7 +9,7 @@ type Props = {
 export default function PharmacyAutoComplete({ keyword, onSelect }: Props) {
     const { data, isLoading } = usePharmacyAutoComplete(keyword);
 
-    if (!keyword) return null;
+    if (keyword.length < 2) return null;
 
     const items = data?.map((item) => ({
         id: item.id,
