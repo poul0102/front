@@ -217,15 +217,10 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                 queryFn: () => fetchPharmacyDetail(targetPharmacyId),
             }).then((detail) => {
                 const { kakao } = window as any;
-                if (!kakao || !kakao.maps || !kakao.maps.services || !mapRef.current) return;
+                if (!kakao || !kakao.maps || !mapRef.current) return;
 
-                const geocoder = new kakao.maps.services.Geocoder();
-                geocoder.addressSearch(detail.address, (result: any[], status: any) => {
-                    if (status === kakao.maps.services.Status.OK) {
-                        const position = new kakao.maps.LatLng(result[0].y, result[0].x);
-                        mapRef.current.setCenter(position);
-                    }
-                });
+                const position = new kakao.maps.LatLng(detail.lat, detail.lng);
+                mapRef.current.setCenter(position);
             });
         }
     }, [targetPharmacyId, targetPharmacyTs, pharmacies, isMapReady, queryClient]);

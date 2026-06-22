@@ -17,6 +17,8 @@ export interface PharmacyDetailDto {
     name: string;
     address: string;
     phoneNumber: string;
+    x: number;
+    y: number;
 }
 
 export interface PharmacyAutoCompleteDto {

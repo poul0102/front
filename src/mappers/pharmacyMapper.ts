@@ -20,6 +20,8 @@ export function toPharmacyDetail(dto: PharmacyDetailDto): PharmacyDetail {
         name: dto.name,
         address: dto.address,
         phoneNumber: dto.phoneNumber,
+        lng: dto.x,
+        lat: dto.y,
     };
 }
 

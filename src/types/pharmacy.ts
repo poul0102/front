@@ -10,6 +10,8 @@ export type PharmacyDetail = {
     name: string;
     address: string;
     phoneNumber: string;
+    lng: number;
+    lat: number;
 }
 
 export type PharmacyAutoComplete = {

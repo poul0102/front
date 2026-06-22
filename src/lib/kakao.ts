@@ -5,5 +5,5 @@ export const getKakaoMapSdkUrl = () => {
         throw new Error("지도 API 키 오류");
     }
 
-    return `//dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_MAP_API_KEY}&autoload=false&libraries=services`;
+    return `//dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_MAP_API_KEY}&autoload=false`;
 };
