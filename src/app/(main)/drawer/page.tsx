@@ -28,7 +28,7 @@ export default function DrawerPage() {
           onSearch={() => handleAction(keyword)}
         />
 
-        {keyword && (
+        {keyword.trim().length >= 2 && (
           <DrawerAutoComplete
             keyword={debouncedKeyword}
             onSelect={handleAction}

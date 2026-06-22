@@ -28,7 +28,7 @@ export default function MedicinePage() {
           onSearch={() => handleAction(keyword)}
         />
 
-        {keyword && (
+        {keyword.trim().length >= 2 && (
           <MedicineAutoComplete
             keyword={debouncedKeyword}
             onSelect={handleAction}

@@ -11,7 +11,12 @@ import { useCallback, useEffect, useState } from "react";
 
 const EMPTY_PHARMACIES: PharmacyLocation[] = [];
 
-export default function KakaoMap() {
+type Props = {
+    targetPharmacyId?: number | null;
+    targetPharmacyTs?: number;
+};
+
+export default function KakaoMap({ targetPharmacyId, targetPharmacyTs }: Props) {
     const [isLoaded, setIsLoaded] = useState(false);
     const { location, status } = useCurrentLocation();
     const [bounds, setBounds] = useState<PharmacyLocationRequestDto | null>(null);
@@ -25,7 +30,7 @@ export default function KakaoMap() {
     const { data: pharmacies = EMPTY_PHARMACIES } = usePharmacyLocations(bounds, !!bounds);
     const handleBoundsChange = useCallback((newBounds: PharmacyLocationRequestDto) => { setBounds(newBounds); }, []);
 
-    useKakaoMap("map", location, status !== "loading" && isLoaded, pharmacies, handleBoundsChange);
+    useKakaoMap("map", location, status !== "loading" && isLoaded, pharmacies, handleBoundsChange, targetPharmacyId, targetPharmacyTs);
 
     return (
         <>

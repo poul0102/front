@@ -21,13 +21,15 @@ type PharmacyMarkerInfo = {
     clickHandler: () => void;
 }
 
-export function useKakaoMap(containerId: string, location: LatLng | null, enabled: boolean, pharmacies: PharmacyLocation[] = [], onBoundsChange?: (bounds: Bounds) => void) {
+export function useKakaoMap(containerId: string, location: LatLng | null, enabled: boolean, pharmacies: PharmacyLocation[] = [], onBoundsChange?: (bounds: Bounds) => void, targetPharmacyId?: number | null, targetPharmacyTs?: number) {
     const mapRef = useRef<any>(null);
     const markerRef = useRef<any>(null);
     const pharmacyMarkersRef = useRef<Map<number, PharmacyMarkerInfo>>(new Map());
     const infoOverlayRef = useRef<any>(null);
     const [isMapReady, setIsMapReady] = useState(false);
     const queryClient = useQueryClient();
+    const lastProcessedTs = useRef<number | undefined>(undefined);
+    const lastMovedTs = useRef<number | undefined>(undefined);
 
     const closeActiveOverlay = () => {
         if (infoOverlayRef.current) {
@@ -199,6 +201,44 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
         });
 
     }, [pharmacies, isMapReady]);
+
+    useEffect(() => {
+        if (targetPharmacyId === undefined || targetPharmacyId === null || !targetPharmacyTs || !mapRef.current) return;
+        if (lastProcessedTs.current === targetPharmacyTs) return;
+
+        let active = true;
+
+        const info = pharmacyMarkersRef.current.get(targetPharmacyId);
+        if (info) {
+            const position = info.marker.getPosition();
+            mapRef.current.setCenter(position);
+            info.clickHandler();
+            lastProcessedTs.current = targetPharmacyTs;
+        } else {
+            if (lastMovedTs.current !== targetPharmacyTs) {
+                queryClient.ensureQueryData({
+                    queryKey: ["pharmacy-detail", targetPharmacyId],
+                    queryFn: () => fetchPharmacyDetail(targetPharmacyId),
+                }).then((detail) => {
+                    if (!active) return;
+
+                    const { kakao } = window as any;
+                    if (!kakao || !kakao.maps || !mapRef.current) return;
+
+                    const position = new kakao.maps.LatLng(detail.lat, detail.lng);
+                    mapRef.current.setCenter(position);
+                    lastMovedTs.current = targetPharmacyTs;
+                }).catch((error) => {
+                    if (!active) return;
+                    console.error("Failed to fetch pharmacy detail:", error);
+                });
+            }
+        }
+
+        return () => {
+            active = false;
+        };
+    }, [targetPharmacyId, targetPharmacyTs, pharmacies, isMapReady, queryClient]);
 
     useEffect(() => {
         return () => {
