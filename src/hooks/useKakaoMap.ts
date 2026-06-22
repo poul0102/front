@@ -206,6 +206,8 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
         if (!targetPharmacyId || !targetPharmacyTs || !mapRef.current) return;
         if (lastProcessedTs.current === targetPharmacyTs) return;
 
+        let active = true;
+
         const info = pharmacyMarkersRef.current.get(targetPharmacyId);
         if (info) {
             const position = info.marker.getPosition();
@@ -218,6 +220,8 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                     queryKey: ["pharmacy-detail", targetPharmacyId],
                     queryFn: () => fetchPharmacyDetail(targetPharmacyId),
                 }).then((detail) => {
+                    if (!active) return;
+
                     const { kakao } = window as any;
                     if (!kakao || !kakao.maps || !mapRef.current) return;
 
@@ -225,10 +229,15 @@ export function useKakaoMap(containerId: string, location: LatLng | null, enable
                     mapRef.current.setCenter(position);
                     lastMovedTs.current = targetPharmacyTs;
                 }).catch((error) => {
+                    if (!active) return;
                     console.error("Failed to fetch pharmacy detail:", error);
                 });
             }
         }
+
+        return () => {
+            active = false;
+        };
     }, [targetPharmacyId, targetPharmacyTs, pharmacies, isMapReady, queryClient]);
 
     useEffect(() => {
