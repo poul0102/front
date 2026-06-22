@@ -11,3 +11,9 @@ export type PharmacyDetail = {
     address: string;
     phoneNumber: string;
 }
+
+export type PharmacyAutoComplete = {
+    id: number;
+    name: string;
+    location: string;
+}

@@ -1,5 +1,5 @@
-import { PharmacyDetailDto, PharmacyLocationDto } from "@/dto/pharmacy.dto";
-import { PharmacyDetail, PharmacyLocation } from "@/types/pharmacy";
+import { PharmacyAutoCompleteDto, PharmacyDetailDto, PharmacyLocationDto } from "@/dto/pharmacy.dto";
+import { PharmacyAutoComplete, PharmacyDetail, PharmacyLocation } from "@/types/pharmacy";
 
 export function toPharmacyLocation(dto: PharmacyLocationDto): PharmacyLocation {
     return {
@@ -21,4 +21,16 @@ export function toPharmacyDetail(dto: PharmacyDetailDto): PharmacyDetail {
         address: dto.address,
         phoneNumber: dto.phoneNumber,
     };
+}
+
+export function toPharmacyAutoComplete(dto: PharmacyAutoCompleteDto): PharmacyAutoComplete {
+    return {
+        id: dto.id,
+        name: dto.name,
+        location: dto.location,
+    };
+}
+
+export function toPharmacyAutoCompleteList(dtoList: PharmacyAutoCompleteDto[]): PharmacyAutoComplete[] {
+    return dtoList.map(toPharmacyAutoComplete);
 }

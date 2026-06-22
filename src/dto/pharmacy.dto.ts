@@ -18,3 +18,9 @@ export interface PharmacyDetailDto {
     address: string;
     phoneNumber: string;
 }
+
+export interface PharmacyAutoCompleteDto {
+    id: number;
+    name: string;
+    location: string;
+}
