@@ -8,15 +8,13 @@ import { useCallback, useState } from "react";
 
 export default function PharmacyPage() {
   const [keyword, setKeyword] = useState("");
-  const [searchKeyword, setSearchKeyword] = useState("");
   const [targetPharmacy, setTargetPharmacy] = useState<{ id: number, ts: number } | null>(null);
 
   const debouncedKeyword = useDebounce(keyword, 300);
 
   const handleAction = useCallback((searchTerm: string, id?: number | string) => {
-    setSearchKeyword(searchTerm);
-    setKeyword("");
     if (id !== undefined) {
+      setKeyword("");
       setTargetPharmacy({ id: Number(id), ts: Date.now() });
     }
   }, []);
