@@ -40,7 +40,7 @@ export default function PharmacyPage() {
           placeholder="약국명을 입력하세요. (두 글자 이상)"
         />
 
-        {keyword && (
+        {keyword.length >= 2 && (
           <PharmacyAutoComplete
             keyword={debouncedKeyword}
             onSelect={handleAction}
