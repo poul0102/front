@@ -7,6 +7,6 @@ export const usePharmacyAutoComplete = (keyword: string) => {
         queryKey: ["pharmacy-autocomplete", keyword],
         queryFn: () => fetchPharmacyAutoComplete(keyword),
         select: toPharmacyAutoCompleteList,
-        enabled: keyword.length >= 2,
+        enabled: keyword.trim().length >= 2,
     });
 };

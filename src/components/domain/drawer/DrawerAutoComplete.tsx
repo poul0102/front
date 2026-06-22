@@ -9,7 +9,7 @@ type Props = {
 export default function DrawerAutoComplete({ keyword, onSelect }: Props) {
     const { data, isLoading } = useDrawerAutoComplete(keyword);
 
-    if (keyword.length < 2) return null;
+    if (keyword.trim().length < 2) return null;
 
     return (
         <AutoCompleteList

@@ -17,15 +17,18 @@ export default function PharmacyPage() {
     if (id !== undefined) {
       setKeyword("");
       setTargetPharmacy({ id: Number(id), ts: Date.now() });
-    } else if (searchTerm.trim().length >= 2) {
-      try {
-        const results = await fetchPharmacyAutoComplete(searchTerm);
-        if (results && results.length > 0) {
-          setKeyword("");
-          setTargetPharmacy({ id: results[0].id, ts: Date.now() });
+    } else {
+      const trimmedSearchTerm = searchTerm.trim();
+      if (trimmedSearchTerm.length >= 2) {
+        try {
+          const results = await fetchPharmacyAutoComplete(trimmedSearchTerm);
+          if (results && results.length > 0) {
+            setKeyword("");
+            setTargetPharmacy({ id: results[0].id, ts: Date.now() });
+          }
+        } catch (error) {
+          console.error("Failed to search pharmacy:", error);
         }
-      } catch (error) {
-        console.error("Failed to search pharmacy:", error);
       }
     }
   }, []);
@@ -40,7 +43,7 @@ export default function PharmacyPage() {
           placeholder="약국명을 입력하세요. (두 글자 이상)"
         />
 
-        {keyword.length >= 2 && (
+        {keyword.trim().length >= 2 && (
           <PharmacyAutoComplete
             keyword={debouncedKeyword}
             onSelect={handleAction}
